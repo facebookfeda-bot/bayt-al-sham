@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيت الشام – العقبة | Bayt Al-Sham - Aqaba</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js for Interactive 3D Culinary Centerpiece -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Cairo & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#12100F',
+            surface: '#1A1615',
+            surfaceAlt: '#241D1B',
+            crimson: '#7A1C1C',
+            crimsonDeep: '#4B0E0E',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+            cream: '#FDFBF7',
+            parchment: '#E5DEC9'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #12100F;
+      color: #FDFBF7;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* Subtle Damascene ambient background */
+    .damascus-ambient {
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(122, 28, 28, 0.18) 0%, transparent 50%);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up {
+        animation: none !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #12100F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3A2C27;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="damascus-ambient min-h-screen flex flex-col">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 start-0 h-1 bg-gradient-to-r from-crimson via-gold to-goldLight z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Demo / Launch Readiness Top Banner -->
+  <div id="demo-banner" class="bg-crimsonDeep border-b border-gold/30 text-goldLight text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
+        <span id="demo-banner-text">بيانات تجريبية (الأسعار، رسوم التوصيل في العقبة، وأرقام التواصل قابلة للتعديل من لوحة الإدارة).</span>
+      </div>
+      <button onclick="navigateTo('admin')" id="demo-banner-cta" class="underline font-bold text-gold hover:text-goldLight cursor-pointer">
+        لوحة الإدارة
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-xl border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-start cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson to-crimsonDeep border-2 border-gold flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+          <span class="text-xl font-black text-gold">ب</span>
+        </div>
+        <div>
+          <span id="header-brand" class="block text-base sm:text-xl font-black text-cream leading-tight">بيت الشام</span>
+          <span id="header-city" class="block text-[11px] font-bold text-gold">العقبة، الأردن</span>
+        </div>
+      </button>
+
+      <!-- Primary Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-bold">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">الرئيسية</button>
+        <button onclick="navigateTo('menu')" data-nav="menu" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">قائمة الطعام</button>
+        <button onclick="navigateTo('mansaf')" data-nav="mansaf" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">المنسف</button>
+        <button onclick="navigateTo('kibbeh_sfiha')" data-nav="kibbeh_sfiha" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">الكبة والصفيحة</button>
+        <button onclick="navigateTo('shawarma')" data-nav="shawarma" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">الشاورما</button>
+        <button onclick="navigateTo('grills')" data-nav="grills" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">المشاوي</button>
+        <button onclick="navigateTo('family_meals')" data-nav="family_meals" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">الوجبات العائلية</button>
+        <button onclick="navigateTo('offers')" data-nav="offers" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">العروض</button>
+        <button onclick="navigateTo('track')" data-nav="track" class="nav-link text-parchment/85 hover:text-gold transition cursor-pointer">تتبع الطلب</button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSound()" id="sound-btn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/30 text-xs font-extrabold text-gold flex items-center gap-1.5 transition cursor-pointer" title="Toggle Sound Effects">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">الصوت</span>
+        </button>
+
+        <button onclick="toggleLanguage()" id="lang-btn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-extrabold text-goldLight transition cursor-pointer">
+          EN
+        </button>
+
+        <button onclick="navigateTo('favorites')" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-cream transition cursor-pointer" title="Favorites">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span id="fav-badge" class="hidden absolute -top-1 -end-1 w-4 h-4 rounded-full bg-crimson text-white text-[10px] font-black flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="navigateTo(user ? 'profile' : 'login')" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-cream transition cursor-pointer" title="Account">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </button>
+
+        <button onclick="navigateTo('admin')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-extrabold text-gold transition cursor-pointer">
+          <span id="admin-btn-label">لوحة الإدارة</span>
+        </button>
+
+        <button onclick="navigateTo('cart')" id="cart-btn" class="relative px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-[#B58E22] text-obsidian font-black text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:brightness-110 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span id="cart-label" class="hidden sm:inline">السلة</span>
+          <span id="cart-count" class="px-1.5 py-0.5 rounded-md bg-obsidian text-gold text-xs font-black">0</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-cream cursor-pointer" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Full All-Pages Drawer -->
+    <div id="mobile-drawer" class="hidden bg-surface border-b border-gold/30 px-4 py-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-xs font-bold">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">1. الرئيسية</button>
+        <button onclick="navigateTo('menu'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">2. قائمة الطعام</button>
+        <button onclick="navigateTo('mansaf'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">• المنسف الملكي</button>
+        <button onclick="navigateTo('kibbeh_sfiha'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">• الكبة والصفيحة</button>
+        <button onclick="navigateTo('shawarma'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">3. الشاورما</button>
+        <button onclick="navigateTo('grills'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">4. المشاوي</button>
+        <button onclick="navigateTo('syrian_meals'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">5. الوجبات السورية</button>
+        <button onclick="navigateTo('appetizers'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">6. المقبلات</button>
+        <button onclick="navigateTo('sandwiches'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">7. السندويشات</button>
+        <button onclick="navigateTo('family_meals'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">8. الوجبات العائلية</button>
+        <button onclick="navigateTo('offers'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">9. العروض والخصومات</button>
+        <button onclick="navigateTo('product_detail'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">10. تفاصيل الوجبة</button>
+        <button onclick="navigateTo('cart'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">11. السلة</button>
+        <button onclick="navigateTo('checkout'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">12. إتمام الطلب</button>
+        <button onclick="navigateTo('track'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">13. تتبع الطلب</button>
+        <button onclick="navigateTo('login'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">14. تسجيل الدخول</button>
+        <button onclick="navigateTo('profile'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">15. حساب العميل</button>
+        <button onclick="navigateTo('favorites'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">16. المفضلة</button>
+        <button onclick="navigateTo('about'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">17. معلومات المطعم</button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">18. اتصل بنا</button>
+        <button onclick="navigateTo('faq'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">19. الأسئلة الشائعة</button>
+        <button onclick="navigateTo('privacy'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">20. الخصوصية والشروط</button>
+        <button onclick="navigateTo('reservations'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian text-start cursor-pointer">حجز طاولة</button>
+        <button onclick="navigateTo('admin'); toggleMobileMenu(false);" class="p-2.5 rounded-xl bg-gold/20 text-gold text-start cursor-pointer">21. لوحة الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Application Root -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- Floating WhatsApp Quick Order / Inquiry Button -->
+  <button onclick="sendWhatsAppSummary()" id="whatsapp-fab" class="fixed bottom-6 end-6 z-40 px-4 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-obsidian font-black text-xs sm:text-sm shadow-[0_12px_32px_rgba(37,211,102,0.45)] flex items-center gap-2 transition-transform hover:scale-105 cursor-pointer">
+    <svg class="w-5 h-5 fill-obsidian" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.46 3.484 1.334 5.002L2 22l5.141-1.348a9.927 9.927 0 004.89 1.248h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.038-5.169-2.922-7.053A9.914 9.914 0 0012.031 2zm5.822 14.122c-.244.687-1.425 1.312-1.958 1.394-.503.077-1.155.11-1.865-.116-.43-.137-.983-.319-1.69-.624-2.966-1.281-4.904-4.265-5.053-4.463-.149-.198-1.209-1.608-1.209-3.067 0-1.459.764-2.176 1.036-2.474.272-.298.594-.372.792-.372.198 0 .396.002.57.01.183.008.429-.07.671.512.244.594.832 2.028.905 2.176.074.149.124.323.025.52-.099.198-.149.323-.297.496-.149.174-.313.388-.447.521-.149.148-.304.309-.131.606.174.298.772 1.273 1.658 2.063 1.139 1.016 2.1 1.33 2.398 1.479.298.149.471.124.645-.074.174-.198.744-.868.942-1.166.198-.298.396-.248.669-.149.273.099 1.734.818 2.032.967.298.149.496.223.57.347.074.124.074.719-.17 1.406z"/>
+    </svg>
+    <span id="whatsapp-label" class="hidden sm:inline">واتساب المطعم</span>
+  </button>
+
+  <!-- Toast Notification Bar -->
+  <div id="toast-bar" class="hidden fixed bottom-24 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-surface border border-gold text-goldLight shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="bg-[#0C0A09] border-t border-gold/20 pt-12 pb-8 mt-16"></footer>
+
+  <script>
+    // =========================================================================
+    // 1. REALISTIC FOOD PHOTOGRAPHY CATALOG & SAFE FALLBACK
+    // =========================================================================
+    const PHOTOS = {
+      mansafMeat: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
+      mansafChicken: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=900&q=80',
+      mansafSadr: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
+      kibbehFried: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
+      kibbehGrilled: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=900&q=80',
+      kibbehSiniyeh: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+      sfihaDamascene: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
+      sfihaBaalbek: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80',
+      manakish: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
+      shawarmaArabic: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80',
+      shawarmaMeat: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=900&q=80',
+      mixedGrill: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+      kebab: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+      freekeh: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80',
+      kibbehMeal: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=900&q=80',
+      mezze: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
+      hummus: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=80',
+      saj: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80',
+      tawook: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80',
+      familyFeast: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+      partyBox: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80',
+      fallback: 'https://placehold.co/800x600/241D1B/D4AF37?text=Bayt+Al-Sham'
+    };
+
+    function handleImgError(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = PHOTOS.fallback;
+    }
+
+    // =========================================================================
+    // 2. INITIAL DATABASE SEED (LABELED DEMO DATA - EDITABLE VIA ADMIN)
+    // =========================================================================
+    const DEFAULT_DB = {
+      settings: {
+        nameAr: 'بيت الشام',
+        nameEn: 'Bayt Al-Sham',
+        cityAr: 'العقبة، الأردن',
+        cityEn: 'Aqaba, Jordan',
+        addressAr: 'العقبة - المنطقة التجارية (بيانات تجريبية - قابلة للتعديل من لوحة الإدارة)',
+        addressEn: 'Aqaba - Commercial District (Demo Data - Editable in Admin)',
+        phone: '+962 79 000 0000',
+        whatsapp: '962790000000',
+        hoursAr: 'يومياً من 11:00 صباحاً حتى 02:00 بعد منتصف الليل (بيانات تجريبية)',
+        hoursEn: 'Daily 11:00 AM - 02:00 AM (Demo Data)',
+        heroTitleAr: 'المذاق الدمشقي الملكي في قلب العقبة',
+        heroTitleEn: 'Royal Damascene Flavors in the Heart of Aqaba',
+        heroSubtitleAr: 'شاورما دمشقية أصيلة، مشاوي على الفحم، وولائم شامية فاخرة مع عرض ثلاثي الأبعاد تفاعلي، نظام توصيل في العقبة، ولوحة إدارة متكاملة.',
+        heroSubtitleEn: 'Authentic Damascene shawarma, charcoal grills, and royal Syrian feasts with interactive 3D showcase, Aqaba delivery, and live admin controls.',
+        promoTextAr: 'عرض الولائم الملكية: استخدم كود AQABA20 لخصم 20% على الطلبات فوق 15 د.أ أو كود SHAM10 لخصم 10% (بيانات تجريبية)',
+        promoTextEn: 'Royal Feast Offer: Use code AQABA20 for 20% off orders above 15 JOD or SHAM10 for 10% off (Demo)',
+        pointsPerCurrency: 10,
+        showDemoBanner: true
+      },
+      categories: [
+        { id: 'mansaf', nameAr: 'المنسف الملكي', nameEn: 'Royal Mansaf', image: PHOTOS.mansafMeat, descAr: 'منسف بلدي بالجميد الكركي الأصيل مع خيارات اللحم أو الدجاج والصدور العائلية', descEn: 'Authentic Baladi Mansaf with Karaki Jameed, meat or chicken options & family sadrs' },
+        { id: 'kibbeh_sfiha', nameAr: 'الكبة والصفيحة', nameEn: 'Kibbeh & Sfiha', image: PHOTOS.sfihaDamascene, descAr: 'صفيحة شامية وبعلبكية، كبة مقلية ومشوية على الفحم وكبة بالصينية', descEn: 'Damascene & Baalbek sfiha, fried & charcoal-grilled kibbeh, and baked tray kibbeh' },
+        { id: 'shawarma', nameAr: 'الشاورما', nameEn: 'Shawarma', image: PHOTOS.shawarmaArabic, descAr: 'شاورما دمشقية مع ثومية كريمية ومخلل ودبس الرمان', descEn: 'Damascene shawarma with creamy garlic toum, pickles & pomegranate' },
+        { id: 'grills', nameAr: 'المشاوي', nameEn: 'Grills', image: PHOTOS.mixedGrill, descAr: 'كباب حلبي، شقف، شيش طاووق وعرايس مشوية على الفحم', descEn: 'Aleppo kebab, lamb cubes, shish tawook & charcoal arayes' },
+        { id: 'syrian_meals', nameAr: 'الوجبات السورية', nameEn: 'Syrian Meals', image: PHOTOS.freekeh, descAr: 'فريكة بالموزات، كبة لبنية، أوزي شامي، وأطباق شرقية متكاملة', descEn: 'Freekeh with lamb shank, kibbeh labanieh, ouzi & Syrian plates' },
+        { id: 'appetizers', nameAr: 'المقبلات', nameEn: 'Appetizers', image: PHOTOS.mezze, descAr: 'حمص، متبل، محمرة بالجوز، ورق عنب، ومازة شامية', descEn: 'Hummus, mutabbal, walnut muhammara, grape leaves & mezze' },
+        { id: 'sandwiches', nameAr: 'السندويشات', nameEn: 'Sandwiches', image: PHOTOS.saj, descAr: 'سندويشات ولفائف خبز الصاج المحمص الطازج', descEn: 'Freshly toasted saj bread wraps and sandwiches' },
+        { id: 'family_meals', nameAr: 'الوجبات العائلية', nameEn: 'Family Meals', image: PHOTOS.familyFeast, descAr: 'ولائم عائلية وصدور مناسف وبوكسات شاورما ومشاوي للضيوف', descEn: 'Royal family platters, Mansaf sadrs, and party boxes' }
+      ],
+      addons: [
+        { id: 'jameed', nameAr: 'لبن جميد كركي إضافي', nameEn: 'Extra Karaki Jameed', price: 1.50 },
+        { id: 'ghee_nuts', nameAr: 'سمن بلدي ولوز وصنوبر محمص', nameEn: 'Baladi Ghee & Toasted Nuts', price: 1.75 },
+        { id: 'shrak', nameAr: 'خبز شراك طازج إضافي', nameEn: 'Extra Shrak Bread', price: 0.50 },
+        { id: 'toum', nameAr: 'علبة ثومية دمشقية', nameEn: 'Garlic Toum Cup', price: 0.50 },
+        { id: 'fries', nameAr: 'بطاطا مقلية مقرمشة', nameEn: 'Crispy Fries', price: 1.25 },
+        { id: 'pickles', nameAr: 'مخلل شامي مشكل', nameEn: 'Syrian Pickles', price: 0.40 },
+        { id: 'pomegranate', nameAr: 'دبس رمان بلدي', nameEn: 'Pomegranate Molasses', price: 0.60 },
+        { id: 'drink', nameAr: 'مشروب بارد أو عيران', nameEn: 'Cold Drink / Ayran', price: 0.85 }
+      ],
+      products: [
+        // --- MANSAF SECTION (WITH RICH OPTIONS) ---
+        {
+          id: 'p-m1', category: 'mansaf',
+          nameAr: 'منسف لحم بلدي بالجميد الكركي (خيارات متعددة)', nameEn: 'Baladi Lamb Mansaf with Karaki Jameed',
+          image: PHOTOS.mansafMeat,
+          descAr: 'لحم غنم بلدي مطهو بلبن الجميد الكركي الأصيل على أرز المنسف وخبز الشراك مع اللوز والصنوبر والسمن البلدي.',
+          descEn: 'Tender Baladi lamb simmered in Karaki jameed over turmeric rice & shrak bread with toasted nuts & ghee.',
+          price: 8.50, oldPrice: 10.00, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'm-single', nameAr: 'وجبة فردية (قطعة لحم 300غ)', nameEn: 'Single Meal (300g Lamb)', mod: 0 },
+            { id: 'm-double', nameAr: 'سدر لشخصين (600غ لحم)', nameEn: 'Sadr for 2 (600g Lamb)', mod: 7.50 },
+            { id: 'm-fam4', nameAr: 'صدر عائلي (4-5 أشخاص • 1.25 كغ)', nameEn: 'Family Sadr (4-5 Guests • 1.25kg)', mod: 21.50 },
+            { id: 'm-feast8', nameAr: 'صدر ولائم ملكي (8-10 أشخاص • 2.5 كغ)', nameEn: 'Royal Feast Sadr (8-10 Guests • 2.5kg)', mod: 46.50 }
+          ]
+        },
+        {
+          id: 'p-m2', category: 'mansaf',
+          nameAr: 'منسف دجاج محمر بالجميد الكركي', nameEn: 'Roasted Chicken Mansaf with Jameed',
+          image: PHOTOS.mansafChicken,
+          descAr: 'دجاج طازج محمر بالسمن البلدي يقدم فوق أرز المنسف وخبز الشراك مع زبدية لبن جميد ساخنة ومكسرات.',
+          descEn: 'Ghee-roasted fresh chicken over mansaf rice and shrak bread with hot Karaki jameed & nuts.',
+          price: 5.50, oldPrice: 6.50, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'mc-half', nameAr: 'نصف دجاجة (فردي)', nameEn: 'Half Chicken (Single)', mod: 0 },
+            { id: 'mc-full', nameAr: 'دجاجة كاملة (شخصين)', nameEn: 'Whole Chicken (2 Guests)', mod: 4.50 },
+            { id: 'mc-fam', nameAr: 'صدر دجاج عائلي (دجاجتين • 4 أشخاص)', nameEn: 'Family Sadr (2 Chickens • 4 Guests)', mod: 12.50 }
+          ]
+        },
+        {
+          id: 'p-m3', category: 'mansaf',
+          nameAr: 'منسف موزات غنم ملكي بالجميد والسمن البلدي', nameEn: 'Royal Lamb Shank Mansaf',
+          image: PHOTOS.mansafSadr,
+          descAr: 'موزات غنم كاملة مطهوة على نار هادئة في لبن الجميد الكركي تقدم مع أرز المنسف واللوز المحمص.',
+          descEn: 'Slow-braised whole lamb shanks in Karaki jameed over spiced rice & shrak bread.',
+          price: 11.00, oldPrice: null, featured: true, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'ms-1', nameAr: 'موزة كاملة (فردي ملكي)', nameEn: '1 Whole Shank (Single)', mod: 0 },
+            { id: 'ms-2', nameAr: 'موزتين (لشخصين)', nameEn: '2 Shanks (For Two)', mod: 9.50 },
+            { id: 'ms-4', nameAr: 'صدر 4 موزات (عائلي)', nameEn: '4 Shanks Family Sadr', mod: 29.00 }
+          ]
+        },
+        {
+          id: 'p-m4', category: 'mansaf',
+          nameAr: 'مقبلات منسف: كبة مقلية بالجميد ومكسرات', nameEn: 'Jameed Glazed Fried Kibbeh',
+          image: PHOTOS.kibbehFried,
+          descAr: 'أقراص كبة مقرمشة تقدم مع صوص الجميد الدافئ والصنوبر المحمص.',
+          descEn: 'Crispy kibbeh shells served with warm jameed sauce and toasted pine nuts.',
+          price: 4.25, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'kj-6', nameAr: '6 قطع', nameEn: '6 Pieces', mod: 0 },
+            { id: 'kj-12', nameAr: '12 قطعة', nameEn: '12 Pieces', mod: 3.75 }
+          ]
+        },
+
+        // --- KIBBEH & SFIHA SECTION ---
+        {
+          id: 'p-ks1', category: 'kibbeh_sfiha',
+          nameAr: 'صفيحة شامية باللحم ودبس الرمان (دزينة)', nameEn: 'Damascene Meat & Pomegranate Sfiha (Dozen)',
+          image: PHOTOS.sfihaDamascene,
+          descAr: 'عجينة رقيقة مخبوزة بالفرن محضرة باللحم المفروم الطازج، الطماطم، دبس الرمان البلدي، والصنوبر.',
+          descEn: 'Thin oven-baked flatbread topped with minced meat, tomatoes, pomegranate molasses, and pine nuts.',
+          price: 5.50, oldPrice: 6.50, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'sf-12', nameAr: '12 قطعة (دزينة)', nameEn: '12 Pieces (Dozen)', mod: 0 },
+            { id: 'sf-24', nameAr: '24 قطعة (عائلي)', nameEn: '24 Pieces (Family)', mod: 5.00 },
+            { id: 'sf-36', nameAr: '36 قطعة (ولائم)', nameEn: '36 Pieces (Party Tray)', mod: 9.50 }
+          ]
+        },
+        {
+          id: 'p-ks2', category: 'kibbeh_sfiha',
+          nameAr: 'صفيحة بعلبكية مقرمشة بالطحينة والليمون', nameEn: 'Baalbek Crispy Sfiha with Tahini',
+          image: PHOTOS.sfihaBaalbek,
+          descAr: 'صفيحة بعلبكية مربعة محمرة ومقرمشة متبلة باللحم والطحينة والليمون الحامض.',
+          descEn: 'Crispy square Baalbek sfiha seasoned with minced meat, tahini, and lemon.',
+          price: 5.75, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'sb-12', nameAr: '12 قطعة', nameEn: '12 Pieces', mod: 0 },
+            { id: 'sb-24', nameAr: '24 قطعة', nameEn: '24 Pieces', mod: 5.25 }
+          ]
+        },
+        {
+          id: 'p-ks3', category: 'kibbeh_sfiha',
+          nameAr: 'كبة شامية مقلية محشوة لحم وجوز وصنوبر', nameEn: 'Crispy Fried Damascene Kibbeh',
+          image: PHOTOS.kibbehFried,
+          descAr: 'كبة برغل مقرمشة محشوة باللحم المتبل والجوز والصنوبر المحمص تقلى طازجة عند الطلب.',
+          descEn: 'Golden crispy bulgur kibbeh stuffed with spiced meat, walnuts, and toasted pine nuts.',
+          price: 4.50, oldPrice: null, featured: true, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'kf-6', nameAr: '6 قطع', nameEn: '6 Pieces', mod: 0 },
+            { id: 'kf-12', nameAr: '12 قطعة', nameEn: '12 Pieces', mod: 4.00 },
+            { id: 'kf-24', nameAr: '24 قطعة (بوكس)', nameEn: '24 Pieces Box', mod: 11.50 }
+          ]
+        },
+        {
+          id: 'p-ks4', category: 'kibbeh_sfiha',
+          nameAr: 'كبة مشوية على الفحم بالشحمة والرمان', nameEn: 'Charcoal-Grilled Aleppo Kibbeh',
+          image: PHOTOS.kibbehGrilled,
+          descAr: 'أقراص كبة حلبية مشوية على الجمر محشوة باللحم، الجوز، الرمان الحامض، والفستق الحلبي.',
+          descEn: 'Charcoal-grilled Aleppo kibbeh stuffed with lamb, walnuts, pomegranate seeds, and pistachio.',
+          price: 6.75, oldPrice: 7.75, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'kg-4', nameAr: '4 أقراص كبيرة', nameEn: '4 Large Pieces', mod: 0 },
+            { id: 'kg-8', nameAr: '8 أقراص كبيرة', nameEn: '8 Large Pieces', mod: 6.00 }
+          ]
+        },
+        {
+          id: 'p-ks5', category: 'kibbeh_sfiha',
+          nameAr: 'كبة بالصينية مشوية بالفرن مع السمن البلدي', nameEn: 'Oven-Baked Kibbeh Bil Siniyeh',
+          image: PHOTOS.kibbehSiniyeh,
+          descAr: 'طبقات الكبة الدمشقية المحشوة باللحم والصنوبر ومخبوزة بالسمن البلدي تقدم مع اللبن والخيار.',
+          descEn: 'Layered baked kibbeh filled with spiced beef & pine nuts, brushed with ghee & served with yogurt.',
+          price: 7.25, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'ks-reg', nameAr: 'صحن فردي', nameEn: 'Single Portion', mod: 0 },
+            { id: 'ks-tray', nameAr: 'صينية عائلية (4 أشخاص)', nameEn: 'Family Tray (4 Guests)', mod: 14.75 }
+          ]
+        },
+        {
+          id: 'p-ks6', category: 'kibbeh_sfiha',
+          nameAr: 'تشكيلة معجنات وصفيحة بيت الشام (20 قطعة)', nameEn: 'Assorted Sfiha & Fatayer Platter (20 pcs)',
+          image: PHOTOS.manakish,
+          descAr: 'تشكيلة ساخنة من الصفيحة الشامية، فطائر الجبنة العكاوي، فطائر السبانخ، والمحمرة بالقشقوان.',
+          descEn: 'Assorted oven-baked Damascene sfiha, akkawi cheese fatayer, spinach pies & muhammara.',
+          price: 7.50, oldPrice: 8.75, featured: false, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'mx-20', nameAr: 'بوكس 20 قطعة', nameEn: '20 Pieces Box', mod: 0 },
+            { id: 'mx-40', nameAr: 'بوكس 40 قطعة', nameEn: '40 Pieces Box', mod: 6.50 }
+          ]
+        },
+
+        // --- SHAWARMA SECTION ---
+        {
+          id: 'p-1', category: 'shawarma',
+          nameAr: 'وجبة شاورما عربي دبل ملكي', nameEn: 'Royal Double Arabic Shawarma Meal',
+          image: PHOTOS.shawarmaArabic,
+          descAr: 'قطع شاورما دجاج متبلة على الطريقة الدمشقية تقدم مع بطاطا مقلية وثومية ومخلل.',
+          descEn: 'Damascene-marinated chicken shawarma slices served with crispy fries, toum, and pickles.',
+          price: 4.50, oldPrice: 5.50, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'عادي (12 قطعة)', nameEn: 'Regular (12 pcs)', mod: 0 },
+            { id: 'dbl', nameAr: 'دبل (18 قطعة)', nameEn: 'Double (18 pcs)', mod: 1.75 }
+          ]
+        },
+        {
+          id: 'p-2', category: 'shawarma',
+          nameAr: 'شاورما لحم عجل بالطحينة', nameEn: 'Veal Shawarma with Tahini',
+          image: PHOTOS.shawarmaMeat,
+          descAr: 'شرائح لحم عجل طرية متبلة بالبهارات الشامية مع صوص الطحينة والبقدونس والسماق.',
+          descEn: 'Tender veal strips with Syrian spices, tahini sauce, parsley, and sumac.',
+          price: 5.25, oldPrice: null, featured: true, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'عادي', nameEn: 'Regular', mod: 0 },
+            { id: 'lrg', nameAr: 'كبير', nameEn: 'Large', mod: 1.85 }
+          ]
+        },
+        {
+          id: 'p-sh3', category: 'shawarma',
+          nameAr: 'فتة شاورما دجاج دمشقية باللوز والصنوبر', nameEn: 'Damascene Chicken Shawarma Fatteh',
+          image: PHOTOS.shawarmaArabic,
+          descAr: 'طبقات خبز محمص، أرز مبهر، شاورما دجاج، صوص لبن بالطحينة والثوم، ومكسرات محمصة بالسمن.',
+          descEn: 'Toasted pita, spiced rice, chicken shawarma, garlic-tahini yogurt & ghee-toasted nuts.',
+          price: 5.00, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'صحن فردي', nameEn: 'Single Bowl', mod: 0 },
+            { id: 'lrg', nameAr: 'جاط لشخصين', nameEn: 'Sharing Dish', mod: 4.00 }
+          ]
+        },
+
+        // --- GRILLS SECTION ---
+        {
+          id: 'p-3', category: 'grills',
+          nameAr: 'مشاوي بيت الشام المشكلة (نصف كيلو)', nameEn: 'Bayt Al-Sham Mixed Grill (500g)',
+          image: PHOTOS.mixedGrill,
+          descAr: 'تشكيلة مشوية على الفحم من الكباب الحلبي، الشقف، والشيش طاووق مع خبز وخضار مشوية.',
+          descEn: 'Charcoal-grilled Aleppo kebab, lamb cubes, and shish tawook with grilled veggies & bread.',
+          price: 11.50, oldPrice: 13.50, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'half', nameAr: 'نصف كيلو', nameEn: 'Half Kilo (500g)', mod: 0 },
+            { id: 'full', nameAr: 'كيلو كامل', nameEn: 'Full Kilo (1kg)', mod: 10.50 }
+          ]
+        },
+        {
+          id: 'p-4', category: 'grills',
+          nameAr: 'كباب حلبي أصيل على الفحم', nameEn: 'Authentic Aleppo Charcoal Kebab',
+          image: PHOTOS.kebab,
+          descAr: 'أسياخ كباب لحم غنم متبلة بالبقدونس والتوابل الشرقية مشوية على الجمر.',
+          descEn: 'Charcoal-grilled lamb kebab skewers seasoned with parsley and eastern spices.',
+          price: 8.75, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'وجبة عادية', nameEn: 'Regular Meal', mod: 0 },
+            { id: 'lrg', nameAr: 'وجبة كبيرة', nameEn: 'Large Meal', mod: 3.25 }
+          ]
+        },
+        {
+          id: 'p-g3', category: 'grills',
+          nameAr: 'عرايس لحمة بالجبنة ودبس الرمان على الفحم', nameEn: 'Charcoal Arayes with Cheese & Pomegranate',
+          image: PHOTOS.mixedGrill,
+          descAr: 'خبز بلدي محشو باللحم المتبل وجبنة القشقوان ودبس الرمان مشوي على الفحم.',
+          descEn: 'Charcoal-grilled pita stuffed with spiced lamb, kashkaval cheese, and pomegranate molasses.',
+          price: 5.50, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'وجبة 8 قطع', nameEn: '8 Pieces Meal', mod: 0 },
+            { id: 'lrg', nameAr: 'وجبة 12 قطعة', nameEn: '12 Pieces Meal', mod: 2.25 }
+          ]
+        },
+
+        // --- SYRIAN MEALS ---
+        {
+          id: 'p-5', category: 'syrian_meals',
+          nameAr: 'فريكة شامية بالموزات والمكسرات', nameEn: 'Syrian Freekeh with Lamb Shank',
+          image: PHOTOS.freekeh,
+          descAr: 'فريكة مدخنة مطهوة بمرق اللحم الغني مع موزة لحم طرية ولوز وصنوبر محمص.',
+          descEn: 'Smoky freekeh cooked in rich meat broth topped with braised lamb shank and toasted nuts.',
+          price: 9.50, oldPrice: null, featured: true, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'صحن فردي', nameEn: 'Single Plate', mod: 0 },
+            { id: 'dbl', nameAr: 'سدر لشخصين', nameEn: 'For Two', mod: 7.50 }
+          ]
+        },
+        {
+          id: 'p-6', category: 'syrian_meals',
+          nameAr: 'كبة لبنية دمشقية مع أرز بالشعيرية', nameEn: 'Damascene Kibbeh Labanieh & Rice',
+          image: PHOTOS.kibbehMeal,
+          descAr: 'كبة محشوة باللحم والصنوبر مطبوخة في صوص اللبن بالثوم والنعناع مع أرز بالشعيرية.',
+          descEn: 'Meat and pine-nut kibbeh simmered in garlic-mint yogurt sauce with vermicelli rice.',
+          price: 7.50, oldPrice: 8.50, featured: false, isOffer: true, inStock: true,
+          sizes: [{ id: 'reg', nameAr: 'وجبة كاملة', nameEn: 'Full Meal', mod: 0 }]
+        },
+        {
+          id: 'p-sm3', category: 'syrian_meals',
+          nameAr: 'أوزي شامي باللحم والبازيلاء والمكسرات', nameEn: 'Damascene Lamb & Pea Ouzi',
+          image: PHOTOS.freekeh,
+          descAr: 'أرز مبهر بالبازيلاء واللحم المفروم مع قطعة لحم محمرة ولوز وصنوبر ولبن وخيار.',
+          descEn: 'Spiced rice with peas and minced lamb topped with roasted lamb, nuts & cucumber yogurt.',
+          price: 8.00, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'وجبة فردية', nameEn: 'Single Meal', mod: 0 },
+            { id: 'fam', nameAr: 'سدر لشخصين', nameEn: 'For Two', mod: 6.50 }
+          ]
+        },
+
+        // --- APPETIZERS ---
+        {
+          id: 'p-7', category: 'appetizers',
+          nameAr: 'مازة شامية مشكلة (6 أصناف)', nameEn: 'Assorted Damascene Mezze (6 Items)',
+          image: PHOTOS.mezze,
+          descAr: 'حمص، متبل، محمرة بالجوز، بابا غنوج، ورق عنب، وسلطة شامية طازجة.',
+          descEn: 'Hummus, mutabbal, walnut muhammara, baba ghanoush, grape leaves & fresh salad.',
+          price: 6.00, oldPrice: null, featured: true, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'med', nameAr: 'صحن وسط', nameEn: 'Medium', mod: 0 },
+            { id: 'lrg', nameAr: 'صحن كبير', nameEn: 'Large', mod: 2.75 }
+          ]
+        },
+        {
+          id: 'p-8', category: 'appetizers',
+          nameAr: 'حمص بيروتي بزيت الزيتون والصنوبر', nameEn: 'Beiruti Hummus with Olive Oil & Pine Nuts',
+          image: PHOTOS.hummus,
+          descAr: 'حمص ناعم بالطحينة والليمون مع زيت الزيتون والصنوبر المحمص.',
+          descEn: 'Velvety chickpea tahini dip with olive oil and toasted pine nuts.',
+          price: 2.75, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [{ id: 'reg', nameAr: 'صحن عادي', nameEn: 'Regular', mod: 0 }]
+        },
+        {
+          id: 'p-ap3', category: 'appetizers',
+          nameAr: 'ورق عنب يالنجي بدبس الرمان والزيت', nameEn: 'Yalanji Grape Leaves with Pomegranate',
+          image: PHOTOS.mezze,
+          descAr: 'ورق عنب محشو بالأرز والخضار المتبلة بدبس الرمان وزيت الزيتون البكر.',
+          descEn: 'Tender grape leaves stuffed with herb-spiced rice, pomegranate molasses, and olive oil.',
+          price: 3.50, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: '8 قطع', nameEn: '8 Pieces', mod: 0 },
+            { id: 'lrg', nameAr: '16 قطعة', nameEn: '16 Pieces', mod: 3.00 }
+          ]
+        },
+
+        // --- SANDWICHES ---
+        {
+          id: 'p-9', category: 'sandwiches',
+          nameAr: 'سندويش شاورما دجاج صاج محمر', nameEn: 'Toasted Saj Chicken Shawarma Wrap',
+          image: PHOTOS.saj,
+          descAr: 'خبز صاج رقيق محمص محشو بشاورما الدجاج والثومية والمخلل.',
+          descEn: 'Toasted thin saj wrap filled with chicken shawarma, toum, and pickles.',
+          price: 2.25, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [
+            { id: 'reg', nameAr: 'عادي', nameEn: 'Regular', mod: 0 },
+            { id: 'xl', nameAr: 'XL', nameEn: 'XL', mod: 0.75 }
+          ]
+        },
+        {
+          id: 'p-10', category: 'sandwiches',
+          nameAr: 'سندويش شيش طاووق مشوي', nameEn: 'Grilled Shish Tawook Wrap',
+          image: PHOTOS.tawook,
+          descAr: 'قطع شيش طاووق متبلة ومشوية على الفحم داخل خبز صاج طازج.',
+          descEn: 'Charcoal-grilled shish tawook pieces wrapped in fresh saj bread.',
+          price: 2.75, oldPrice: null, featured: false, isOffer: false, inStock: true,
+          sizes: [{ id: 'reg', nameAr: 'عادي', nameEn: 'Regular', mod: 0 }]
+        },
+
+        // --- FAMILY MEALS ---
+        {
+          id: 'p-11', category: 'family_meals',
+          nameAr: 'وليمة بيت الشام العائلية (5-6 أشخاص)', nameEn: 'Bayt Al-Sham Family Feast (5-6 Guests)',
+          image: PHOTOS.familyFeast,
+          descAr: 'كيلو مشاوي مشكلة + وجبتين شاورما عربي + دزينة صفيحة + 6 كبة مقلية + مقبلات + مشروبات.',
+          descEn: '1kg Mixed Grill + 2 Arabic Shawarma Meals + Dozen Sfiha + 6 Fried Kibbeh + Mezze + Drinks.',
+          price: 29.50, oldPrice: 36.00, featured: true, isOffer: true, inStock: true,
+          sizes: [
+            { id: 'fam6', nameAr: 'عائلية (5-6 أشخاص)', nameEn: 'Family (5-6 Guests)', mod: 0 },
+            { id: 'fam10', nameAr: 'وليمة كبرى (8-10 أشخاص)', nameEn: 'Grand Feast (8-10 Guests)', mod: 18.50 }
+          ]
+        },
+        {
+          id: 'p-12', category: 'family_meals',
+          nameAr: 'بوكس الشاورما والكبة العائلي (48 قطعة)', nameEn: 'Family Shawarma & Kibbeh Party Box (48 pcs)',
+          image: PHOTOS.partyBox,
+          descAr: '36 قطعة شاورما عربي + 12 قطعة كبة مقلية مع ثومية، بطاطا كبيرة، مخلل، ودبس رمان.',
+          descEn: '36 Arabic shawarma pieces + 12 fried kibbeh with toum, large fries, pickles & pomegranate.',
+          price: 16.50, oldPrice: 19.50, featured: false, isOffer: true, inStock: true,
+          sizes: [{ id: 'box48', nameAr: 'بوكس 48 قطعة', nameEn: '48 Pieces Box', mod: 0 }]
+        }
+      ],
+      deliveryZones: [
+        { id: 'z-1', nameAr: 'وسط البلد والمنطقة التجارية (تجريبي)', nameEn: 'Downtown & Commercial (Demo)', fee: 1.00 },
+        { id: 'z-2', nameAr: 'المناطق السكنية 1 - 4 (تجريبي)', nameEn: 'Residential Areas 1 - 4 (Demo)', fee: 1.50 },
+        { id: 'z-3', nameAr: 'المناطق السكنية 5 - 9 (تجريبي)', nameEn: 'Residential Areas 5 - 9 (Demo)', fee: 1.75 },
+        { id: 'z-4', nameAr: 'المنطقة السياحية وأيلة (تجريبي)', nameEn: 'Tourist Area & Ayla (Demo)', fee: 2.00 },
+        { id: 'z-5', nameAr: 'الشاطئ الجنوبي وتالا بي (تجريبي)', nameEn: 'South Beach & Tala Bay (Demo)', fee: 3.50 }
+      ],
+      coupons: [
+        { code: 'SHAM10', discountPercent: 10, minOrder: 5, active: true },
+        { code: 'AQABA20', discountPercent: 20, minOrder: 15, active: true }
+      ],
+      orders: [
+        {
+          id: 'BSH-2026-1001',
+          customerName: 'عميل تجريبي - العقبة',
+          phone: '0790000001',
+          orderType: 'delivery',
+          zoneId: 'z-2',
+          address: 'المنطقة السكنية الثالثة - العقبة (بيانات تجريبية)',
+          notes: 'إضافة ثومية',
+          orderTime: 'فوري (ASAP)',
+          paymentMethod: 'cod',
+          items: [
+            { productId: 'p-1', image: PHOTOS.shawarmaArabic, nameAr: 'وجبة شاورما عربي دبل ملكي', nameEn: 'Royal Double Arabic Shawarma Meal', sizeAr: 'عادي (12 قطعة)', sizeEn: 'Regular (12 pcs)', addonsAr: ['علبة ثومية دمشقية'], addonsEn: ['Garlic Toum Cup'], qty: 2, unitPrice: 5.00 }
+          ],
+          subtotal: 10.00,
+          deliveryFee: 1.50,
+          discount: 1.00,
+          total: 10.50,
+          status: 'preparing',
+          createdAt: new Date(Date.now() - 25 * 60000).toISOString()
+        }
+      ],
+      reservations: [
+        {
+          id: 'RES-501',
+          guestName: 'ضيف تجريبي',
+          phone: '0790000002',
+          date: new Date().toISOString().split('T')[0],
+          timeSlot: '20:30',
+          guests: 4,
+          seating: 'جلسة عائلية دمشقية',
+          status: 'confirmed'
+        }
+      ]
+    };
+
+    const ORDER_STATUSES = [
+      { id: 'new', ar: 'جديد', en: 'New' },
+      { id: 'preparing', ar: 'قيد التحضير', en: 'Preparing' },
+      { id: 'ready', ar: 'جاهز للاستلام', en: 'Ready for Pickup' },
+      { id: 'out_for_delivery', ar: 'خرج للتوصيل', en: 'Out for Delivery' },
+      { id: 'delivered', ar: 'تم التسليم', en: 'Delivered' },
+      { id: 'cancelled', ar: 'ملغي', en: 'Cancelled' }
+    ];
+
+    function cloneSeed() {
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem('bayt_al_sham_db_v3');
+        if (!raw) return cloneSeed();
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneSeed(),
+          ...parsed,
+          settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return cloneSeed();
+      }
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem('bayt_al_sham_db_v3', JSON.stringify(db));
+      } catch (err) {
+        console.warn('Storage write skipped:', err);
+      }
+    }
+
+    let db = loadDB();
+    let lang = localStorage.getItem('bayt_al_sham_lang') || 'ar';
+    let currentPage = 'home';
+    let activeProductId = db.products[0]?.id || 'p-1';
+    let cart = JSON.parse(localStorage.getItem('bayt_al_sham_cart') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('bayt_al_sham_favs') || '["p-1","p-3","p-11"]');
+    let user = JSON.parse(localStorage.getItem('bayt_al_sham_user') || 'null');
+    let loyaltyPoints = Number(localStorage.getItem('bayt_al_sham_points') || '120');
+    let appliedCoupon = null;
+    let adminUnlocked = sessionStorage.getItem('bayt_al_sham_admin') === '1';
+    let trackedOrderId = db.orders[0]?.id || '';
+    let menuSearch = '';
+    let menuMaxPrice = 80;
+    let menuOnlyAvailable = false;
+    let adminTab = 'orders';
+    let threeLowPower = false;
+
+    function persistClientState() {
+      localStorage.setItem('bayt_al_sham_cart', JSON.stringify(cart));
+      localStorage.setItem('bayt_al_sham_favs', JSON.stringify(favorites));
+      localStorage.setItem('bayt_al_sham_user', JSON.stringify(user));
+      localStorage.setItem('bayt_al_sham_points', String(loyaltyPoints));
+      localStorage.setItem('bayt_al_sham_lang', lang);
+    }
+
+    function t(arText, enText) {
+      return lang === 'ar' ? arText : enText;
+    }
+
+    function currencyLabel() {
+      return lang === 'ar' ? 'د.أ' : 'JOD';
+    }
+
+    function showToast(msg) {
+      const bar = document.getElementById('toast-bar');
+      const text = document.getElementById('toast-message');
+      if (!bar || !text) return;
+      text.textContent = msg;
+      bar.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        bar.classList.add('hidden');
+      }, 3200);
+    }
+
+    function toggleLanguage() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      persistClientState();
+      renderAll();
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer) return;
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function navigateTo(page, productId = null) {
+      if (page !== 'shawarma') stopShawarmaSizzle();
+      playSound('nav');
+      currentPage = page;
+      if (productId) activeProductId = productId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    // =========================================================================
+    // 3. CART, FAVORITES, COUPONS & WHATSAPP HELPERS
+    // =========================================================================
+    function addToCart(productId, sizeId = null, addonIds = [], qty = 1, customNote = '') {
+      const prod = db.products.find(p => p.id === productId);
+      if (!prod) return;
+      if (!prod.inStock) {
+        playSound('error');
+        showToast(t('عذراً، هذا الصنف نفد حالياً.', 'Sorry, this dish is currently sold out.'));
+        return;
+      }
+      const sizeObj = prod.sizes.find(s => s.id === sizeId) || prod.sizes[0] || { id: 'std', nameAr: 'عادي', nameEn: 'Regular', mod: 0 };
+      const chosenAddons = db.addons.filter(a => addonIds.includes(a.id));
+      const addonsSum = chosenAddons.reduce((acc, a) => acc + Number(a.price || 0), 0);
+      const unitPrice = Number((Number(prod.price) + Number(sizeObj.mod || 0) + addonsSum).toFixed(2));
+
+      cart.push({
+        uid: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        productId: prod.id,
+        nameAr: prod.nameAr,
+        nameEn: prod.nameEn,
+        image: prod.image,
+        sizeAr: sizeObj.nameAr,
+        sizeEn: sizeObj.nameEn,
+        addonsAr: chosenAddons.map(a => a.nameAr),
+        addonsEn: chosenAddons.map(a => a.nameEn),
+        qty: Math.max(1, Number(qty) || 1),
+        unitPrice,
+        note: customNote.trim()
+      });
+
+      persistClientState();
+      updateBadges();
+      playSound('add');
+      showToast(t(`تمت إضافة "${prod.nameAr}" إلى السلة`, `Added "${prod.nameEn}" to cart`));
+    }
+
+    function changeCartQty(uid, delta) {
+      const idx = cart.findIndex(i => i.uid === uid);
+      if (idx === -1) return;
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else {
+        cart[idx].qty = nextQty;
+      }
+      persistClientState();
+      renderAll();
+    }
+
+    function removeCartItem(uid) {
+      playSound('remove');
+      cart = cart.filter(i => i.uid !== uid);
+      persistClientState();
+      renderAll();
+    }
+
+    function toggleFavorite(productId) {
+      playSound('fav');
+      if (favorites.includes(productId)) {
+        favorites = favorites.filter(id => id !== productId);
+        showToast(t('تمت الإزالة من المفضلة', 'Removed from favorites'));
+      } else {
+        favorites.push(productId);
+        showToast(t('تمت الإضافة إلى المفضلة', 'Added to favorites'));
+      }
+      persistClientState();
+      updateBadges();
+      if (currentPage === 'favorites') renderAll();
+    }
+
+    function getSubtotal() {
+      return Number(cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0).toFixed(2));
+    }
+
+    function getDiscountValue(subtotal) {
+      if (!appliedCoupon || subtotal < appliedCoupon.minOrder) return 0;
+      return Number(((subtotal * appliedCoupon.discountPercent) / 100).toFixed(2));
+    }
+
+    function sendWhatsAppSummary(customOrderObj = null) {
+      const cleanPhone = (db.settings.whatsapp || '962790000000').replace(/\D/g, '');
+      let text = '';
+
+      if (customOrderObj) {
+        const lines = customOrderObj.items.map((it, i) =>
+          `${i + 1}. ${it.nameAr} (${it.sizeAr}) × ${it.qty} = ${(it.unitPrice * it.qty).toFixed(2)} د.أ`
+        );
+        text =
+          `طلب جديد - مطعم بيت الشام (العقبة)\n` +
+          `رقم الطلب: ${customOrderObj.id}\n` +
+          `الاسم: ${customOrderObj.customerName}\n` +
+          `الهاتف: ${customOrderObj.phone}\n` +
+          `النوع: ${customOrderObj.orderType === 'delivery' ? 'توصيل - ' + customOrderObj.address : 'استلام من المطعم'}\n` +
+          `الوقت: ${customOrderObj.orderTime}\n\n` +
+          `الأصناف:\n${lines.join('\n')}\n\n` +
+          `الإجمالي النهائي: ${customOrderObj.total.toFixed(2)} د.أ\n` +
+          `ملاحظات: ${customOrderObj.notes || 'لا يوجد'}`;
+      } else if (cart.length > 0) {
+        const subtotal = getSubtotal();
+        const discount = getDiscountValue(subtotal);
+        const lines = cart.map((it, i) =>
+          `${i + 1}. ${it.nameAr} (${it.sizeAr}) × ${it.qty} = ${(it.unitPrice * it.qty).toFixed(2)} د.أ`
+        );
+        text =
+          `مرحباً مطعم بيت الشام - العقبة\nأود إرسال ملخص السلة:\n\n${lines.join('\n')}\n\n` +
+          `المجموع الفرعي: ${subtotal.toFixed(2)} د.أ\n` +
+          `الخصم: ${discount.toFixed(2)} د.أ\n` +
+          `الصافي قبل التوصيل: ${(subtotal - discount).toFixed(2)} د.أ`;
+      } else {
+        text = lang === 'ar'
+          ? 'مرحباً مطعم بيت الشام - العقبة، لدي استفسار بخصوص القائمة والطلبات.'
+          : 'Hello Bayt Al-Sham Aqaba, I have an inquiry regarding your menu and orders.';
+      }
+
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function shareProductWhatsApp(productId) {
+      const prod = db.products.find(p => p.id === productId);
+      if (!prod) return;
+      const cleanPhone = (db.settings.whatsapp || '962790000000').replace(/\D/g, '');
+      const msg = lang === 'ar'
+        ? `شاهد "${prod.nameAr}" (${prod.price.toFixed(2)} د.أ) من مطعم بيت الشام - العقبة: ${prod.descAr}`
+        : `Check out "${prod.nameEn}" (${prod.price.toFixed(2)} JOD) at Bayt Al-Sham Aqaba: ${prod.descEn}`;
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 4. THREE.JS 3D INTERACTIVE SHOWCASE ENGINE
+    // =========================================================================
+    let activeThreeCleanup = null;
+
+    function initThreeShowcase() {
+      if (activeThreeCleanup) {
+        activeThreeCleanup();
+        activeThreeCleanup = null;
+      }
+      const mount = document.getElementById('three-canvas-mount');
+      if (!mount || threeLowPower || typeof THREE === 'undefined') return;
+
+      let renderer, scene, camera, animId;
+      try {
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x120d0c, 0.035);
+
+        const w = mount.clientWidth || 540;
+        const h = mount.clientHeight || 390;
+
+        camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camera.position.set(0, 3.8, 6.8);
+        camera.lookAt(0, 0.35, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+
+        mount.innerHTML = '';
+        mount.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xfff2d6, 0.75));
+        const dirLight = new THREE.DirectionalLight(0xffe5b4, 1.9);
+        dirLight.position.set(4, 8, 5);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
+
+        const goldLight = new THREE.PointLight(0xd4af37, 2.2, 16);
+        goldLight.position.set(-3.5, 3, -2.5);
+        scene.add(goldLight);
+
+        const crimsonLight = new THREE.PointLight(0x9e1b1b, 2.0, 14);
+        crimsonLight.position.set(3.5, 2, -3);
+        scene.add(crimsonLight);
+
+        const platter = new THREE.Group();
+        scene.add(platter);
+
+        const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.88, roughness: 0.2 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x211715, metalness: 0.35, roughness: 0.4 });
+        const shrakMat = new THREE.MeshStandardMaterial({ color: 0xd9a86c, roughness: 0.75 });
+        const riceMat = new THREE.MeshStandardMaterial({ color: 0xf7e19c, roughness: 0.65 });
+        const meatMat = new THREE.MeshStandardMaterial({ color: 0x5c2314, roughness: 0.42, metalness: 0.08 });
+        const almondMat = new THREE.MeshStandardMaterial({ color: 0xc97b36, roughness: 0.35 });
+        const parsleyMat = new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.7 });
+        const jameedMat = new THREE.MeshStandardMaterial({ color: 0xfaf6e8, roughness: 0.18, metalness: 0.05 });
+
+        // Pedestal Base
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.95, 0.32, 40), darkMat);
+        base.position.y = -0.26;
+        platter.add(base);
+
+        const goldRing = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.055, 14, 48), brassMat);
+        goldRing.rotation.x = Math.PI / 2;
+        goldRing.position.y = -0.09;
+        platter.add(goldRing);
+
+        // Large Traditional Brass Sadr (صينية / صدر منسف نحاسي)
+        const sadr = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.35, 0.22, 56), brassMat);
+        sadr.position.y = 0.04;
+        sadr.castShadow = true;
+        sadr.receiveShadow = true;
+        platter.add(sadr);
+
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(2.74, 0.075, 16, 56), brassMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.15;
+        platter.add(rim);
+
+        // Shrak Bread Layer overhanging the Sadr edges (خبز الشراك)
+        const shrakBase = new THREE.Mesh(new THREE.CylinderGeometry(2.58, 2.65, 0.05, 48), shrakMat);
+        shrakBase.position.y = 0.16;
+        platter.add(shrakBase);
+
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const fold = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.42), shrakMat);
+          fold.position.set(Math.cos(a) * 2.52, 0.14, Math.sin(a) * 2.52);
+          fold.rotation.y = -a;
+          fold.rotation.z = -0.22;
+          platter.add(fold);
+        }
+
+        // Golden Turmeric Mansaf Rice Dome (قبة أرز المنسف الأصفر)
+        const riceDome = new THREE.Mesh(
+          new THREE.SphereGeometry(2.15, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+          riceMat
+        );
+        riceDome.scale.set(1, 0.44, 1);
+        riceDome.position.y = 0.17;
+        riceDome.castShadow = true;
+        riceDome.receiveShadow = true;
+        platter.add(riceDome);
+
+        // Generous Braised Baladi Lamb Chunks (قطع اللحم البلدي المحمر على قمة الأرز)
+        const meatRingCount = 9;
+        for (let i = 0; i < meatRingCount; i++) {
+          const a = (i / meatRingCount) * Math.PI * 2;
+          const chunk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.34, 1), meatMat);
+          chunk.scale.set(1.3, 0.82, 0.95);
+          chunk.position.set(Math.cos(a) * 1.15, 0.86, Math.sin(a) * 1.15);
+          chunk.rotation.set(0.2, -a, 0.15);
+          chunk.castShadow = true;
+          platter.add(chunk);
+        }
+
+        // Top Center Crown Lamb Shank Piece (موزة اللحم في الوسط)
+        const centerMeat = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 1), meatMat);
+        centerMeat.scale.set(1.35, 0.85, 1.05);
+        centerMeat.position.set(0, 1.08, 0);
+        centerMeat.castShadow = true;
+        platter.add(centerMeat);
+
+        // Roasted Almonds, Pine Nuts & Fresh Parsley Garnish (لوز وصنوبر محمص وبقدونس)
+        for (let i = 0; i < 28; i++) {
+          const a = (i / 28) * Math.PI * 2 + (i % 3) * 0.2;
+          const r = 0.55 + (i % 5) * 0.28;
+          const isParsley = i % 3 === 0;
+          const garnish = new THREE.Mesh(
+            isParsley ? new THREE.OctahedronGeometry(0.085, 0) : new THREE.SphereGeometry(0.075, 10, 8),
+            isParsley ? parsleyMat : almondMat
+          );
+          if (!isParsley) garnish.scale.set(1.5, 0.65, 0.85);
+          const domeY = 0.17 + Math.sqrt(Math.max(0, 1 - Math.pow(r / 2.15, 2))) * (2.15 * 0.44);
+          garnish.position.set(Math.cos(a) * r, domeY + 0.04, Math.sin(a) * r);
+          garnish.rotation.y = a;
+          platter.add(garnish);
+        }
+
+        // Brass Jameed Karaki Sauce Bowl beside the Sadr (زبدية لبن الجميد الكركي)
+        const jameedBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.36, 0.42, 28), brassMat);
+        jameedBowl.position.set(1.95, 0.32, 1.55);
+        jameedBowl.castShadow = true;
+        platter.add(jameedBowl);
+
+        const jameedSauce = new THREE.Mesh(
+          new THREE.SphereGeometry(0.49, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+          jameedMat
+        );
+        jameedSauce.scale.set(1, 0.38, 1);
+        jameedSauce.position.set(1.95, 0.51, 1.55);
+        platter.add(jameedSauce);
+
+        const sparkCount = 80;
+        const positions = new Float32Array(sparkCount * 3);
+        for (let i = 0; i < sparkCount * 3; i += 3) {
+          positions[i] = (Math.random() - 0.5) * 8;
+          positions[i + 1] = Math.random() * 4 - 0.3;
+          positions[i + 2] = (Math.random() - 0.5) * 8;
+        }
+        const sparkGeo = new THREE.BufferGeometry();
+        sparkGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const sparkMat = new THREE.PointsMaterial({ color: 0xd4af37, size: 0.065, transparent: true, opacity: 0.75 });
+        const sparks = new THREE.Points(sparkGeo, sparkMat);
+        scene.add(sparks);
+
+        let dragging = false;
+        let lastX = 0;
+        let targetRotY = 0;
+        let pointerNormX = 0;
+
+        const onDown = (e) => {
+          dragging = true;
+          lastX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        };
+        const onMove = (e) => {
+          const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+          const rect = mount.getBoundingClientRect();
+          pointerNormX = ((x - rect.left) / rect.width) * 2 - 1;
+          if (dragging) {
+            targetRotY += (x - lastX) * 0.012;
+            lastX = x;
+          }
+        };
+        const onUp = () => {
+          dragging = false;
+        };
+
+        const dom = renderer.domElement;
+        dom.addEventListener('mousedown', onDown);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+        dom.addEventListener('touchstart', onDown, { passive: true });
+        window.addEventListener('touchmove', onMove, { passive: true });
+        window.addEventListener('touchend', onUp);
+
+        const onResize = () => {
+          if (!mount || !renderer || !camera) return;
+          const nw = mount.clientWidth;
+          const nh = mount.clientHeight;
+          if (nw && nh) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        };
+        window.addEventListener('resize', onResize);
+
+        const clock = new THREE.Clock();
+        const loop = () => {
+          animId = requestAnimationFrame(loop);
+          const et = clock.getElapsedTime();
+          if (!dragging) targetRotY += 0.005;
+          platter.rotation.y += (targetRotY - platter.rotation.y) * 0.08;
+          platter.position.y = Math.sin(et * 1.4) * 0.07;
+          camera.position.x += (pointerNormX * 0.8 - camera.position.x) * 0.05;
+          camera.lookAt(0, 0.35, 0);
+          sparks.rotation.y = et * 0.06;
+          renderer.render(scene, camera);
+        };
+        loop();
+
+        activeThreeCleanup = () => {
+          cancelAnimationFrame(animId);
+          dom.removeEventListener('mousedown', onDown);
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          dom.removeEventListener('touchstart', onDown);
+          window.removeEventListener('touchmove', onMove);
+          window.removeEventListener('touchend', onUp);
+          window.removeEventListener('resize', onResize);
+          renderer.dispose();
+        };
+      } catch (err) {
+        mount.innerHTML = `<img src="${PHOTOS.mixedGrill}" onerror="handleImgError(this)" class="w-full h-full object-cover" alt="Platter" />`;
+      }
+    }
+
+
+    // =========================================================================
+    // 4.5 INTERACTIVE WEB AUDIO SOUND ENGINE & SHAWARMA SIZZLE GENERATOR
+    // =========================================================================
+    let soundEnabled = localStorage.getItem('bayt_al_sham_sound') !== '0';
+    let sizzleEnabled = true;
+    let audioCtx = null;
+    let sizzleNodes = null;
+
+    function getAudioContext() {
+      if (!soundEnabled) return null;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, endFreq, duration, type = 'sine', peakGain = 0.055, delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq && endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + Math.min(0.012, duration * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSound(kind) {
+      if (!soundEnabled) return;
+      switch (kind) {
+        case 'click':
+          playTone(620, 420, 0.045, 'triangle', 0.035);
+          break;
+        case 'nav':
+          playTone(460, 680, 0.075, 'sine', 0.04);
+          break;
+        case 'add':
+          playTone(523.25, 659.25, 0.09, 'sine', 0.055, 0);
+          playTone(783.99, 1046.5, 0.14, 'triangle', 0.05, 0.065);
+          break;
+        case 'fav':
+          playTone(660, 880, 0.08, 'sine', 0.045, 0);
+          playTone(990, 1180, 0.11, 'sine', 0.04, 0.055);
+          break;
+        case 'remove':
+          playTone(360, 220, 0.09, 'triangle', 0.045);
+          break;
+        case 'success':
+          playTone(523.25, 523.25, 0.11, 'sine', 0.055, 0);
+          playTone(659.25, 659.25, 0.11, 'sine', 0.055, 0.09);
+          playTone(783.99, 1046.5, 0.24, 'triangle', 0.06, 0.18);
+          break;
+        case 'error':
+          playTone(230, 175, 0.16, 'sawtooth', 0.035);
+          break;
+        case 'spin':
+          playTone(300, 520, 0.08, 'sine', 0.025);
+          break;
+      }
+    }
+
+    function startShawarmaSizzle() {
+      stopShawarmaSizzle();
+      if (!soundEnabled || !sizzleEnabled || currentPage !== 'shawarma' || threeLowPower) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      try {
+        const bufferSize = ctx.sampleRate * 2;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          // Crisp sporadic grill crackles + soft continuous sizzle
+          const crackle = Math.random() > 0.992 ? (Math.random() * 2 - 1) * 0.85 : 0;
+          output[i] = (Math.random() * 2 - 1) * 0.28 + crackle;
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = 'bandpass';
+        bandpass.frequency.value = 3400;
+        bandpass.Q.value = 1.3;
+
+        const highshelf = ctx.createBiquadFilter();
+        highshelf.type = 'highshelf';
+        highshelf.frequency.value = 5000;
+        highshelf.gain.value = 4;
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.038, ctx.currentTime + 0.35);
+
+        // Subtle heat modulation LFO
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.value = 1.6;
+        lfoGain.gain.value = 0.012;
+        lfo.connect(lfoGain);
+        lfoGain.connect(masterGain.gain);
+
+        whiteNoise.connect(bandpass);
+        bandpass.connect(highshelf);
+        highshelf.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        whiteNoise.start();
+        lfo.start();
+
+        sizzleNodes = { whiteNoise, lfo, masterGain, ctx };
+      } catch (e) {}
+    }
+
+    function stopShawarmaSizzle() {
+      if (!sizzleNodes) return;
+      try {
+        const { whiteNoise, lfo, masterGain, ctx } = sizzleNodes;
+        masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
+        setTimeout(() => {
+          try { whiteNoise.stop(); } catch (e) {}
+          try { lfo.stop(); } catch (e) {}
+        }, 140);
+      } catch (e) {}
+      sizzleNodes = null;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('bayt_al_sham_sound', soundEnabled ? '1' : '0');
+      updateChrome();
+      if (soundEnabled) {
+        playSound('success');
+        if (currentPage === 'shawarma') startShawarmaSizzle();
+        showToast(t('تم تفعيل المؤثرات الصوتية', 'Sound effects enabled'));
+      } else {
+        stopShawarmaSizzle();
+        showToast(t('تم كتم الصوت', 'Sound effects muted'));
+      }
+    }
+
+    function toggleSizzleOnly() {
+      sizzleEnabled = !sizzleEnabled;
+      if (sizzleEnabled) {
+        playSound('click');
+        startShawarmaSizzle();
+      } else {
+        stopShawarmaSizzle();
+      }
+      const btn = document.getElementById('sizzle-toggle-btn');
+      if (btn) {
+        btn.textContent = sizzleEnabled
+          ? t('🔥 صوت الشواء: يعمل', '🔥 Sizzle Sound: ON')
+          : t('🔇 صوت الشواء: مكتوم', '🔇 Sizzle Sound: OFF');
+      }
+    }
+
+    // Global delegated soft click sound for interactive buttons
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.id === 'sound-btn') return;
+      playSound('click');
+    }, { passive: true });
+
+    let activeShawarmaCleanup = null;
+
+    function initShawarmaSpit3D() {
+      if (activeShawarmaCleanup) {
+        activeShawarmaCleanup();
+        activeShawarmaCleanup = null;
+      }
+      const mount = document.getElementById('shawarma-3d-mount');
+      if (!mount || threeLowPower || typeof THREE === 'undefined') {
+        stopShawarmaSizzle();
+        return;
+      }
+
+      let renderer, scene, camera, animId;
+      try {
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x140b09, 0.045);
+
+        const w = mount.clientWidth || 560;
+        const h = mount.clientHeight || 360;
+
+        camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        camera.position.set(0, 1.3, 6.2);
+        camera.lookAt(0, 0.2, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        mount.innerHTML = '';
+        mount.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffe9cc, 0.65));
+
+        // Warm grill heat lights from the side
+        const grillGlow1 = new THREE.PointLight(0xff5511, 3.2, 12);
+        grillGlow1.position.set(2.4, 0.6, 1.6);
+        scene.add(grillGlow1);
+
+        const grillGlow2 = new THREE.PointLight(0xff9922, 2.5, 12);
+        grillGlow2.position.set(2.2, -0.5, -1.2);
+        scene.add(grillGlow2);
+
+        const goldRimLight = new THREE.DirectionalLight(0xf3e5ab, 1.4);
+        goldRimLight.position.set(-4, 5, 4);
+        scene.add(goldRimLight);
+
+        const spitGroup = new THREE.Group();
+        scene.add(spitGroup);
+
+        // Stainless Steel & Gold Vertical Skewer Pole
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.18 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.22 });
+
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 4.4, 24), steelMat);
+        spitGroup.add(pole);
+
+        // Top finial & bottom drip tray
+        const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 16), goldMat);
+        topCap.position.y = 2.15;
+        spitGroup.add(topCap);
+
+        const tray = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.25, 0.14, 36), steelMat);
+        tray.position.y = -1.75;
+        spitGroup.add(tray);
+
+        const trayRim = new THREE.Mesh(new THREE.TorusGeometry(1.44, 0.04, 12, 48), goldMat);
+        trayRim.rotation.x = Math.PI / 2;
+        trayRim.position.y = -1.68;
+        spitGroup.add(trayRim);
+
+        // Stacked Roasted Shawarma Meat Cone Layers (Inverted Cone)
+        const layerCount = 26;
+        const meatPalette = [0x8b3a1e, 0xa34824, 0x6e2812, 0xb85828, 0x7c3118];
+        for (let i = 0; i < layerCount; i++) {
+          const ratio = i / (layerCount - 1); // 0 bottom -> 1 top
+          const y = -1.35 + ratio * 2.75;
+          const radius = 0.42 + Math.pow(ratio, 0.78) * 0.78;
+          const mat = new THREE.MeshStandardMaterial({
+            color: meatPalette[i % meatPalette.length],
+            roughness: 0.52,
+            metalness: 0.08
+          });
+          const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.03, radius * 0.97, 0.125, 28), mat);
+          disc.position.y = y;
+          // Slight organic offset for realistic stacked meat slices
+          disc.position.x = Math.sin(i * 1.9) * 0.035;
+          disc.position.z = Math.cos(i * 2.3) * 0.035;
+          disc.rotation.y = i * 0.45;
+          spitGroup.add(disc);
+        }
+
+        // Top roasted tomato & onion crown on the shawarma spit
+        const tomatoMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.35 });
+        const tomato = new THREE.Mesh(new THREE.SphereGeometry(0.46, 22, 16), tomatoMat);
+        tomato.scale.set(1.2, 0.65, 1.2);
+        tomato.position.y = 1.62;
+        spitGroup.add(tomato);
+
+        // Heater Element Glow Pillar on the side
+        const heaterMat = new THREE.MeshStandardMaterial({
+          color: 0x3b0d0c,
+          emissive: 0xff4500,
+          emissiveIntensity: 1.4,
+          roughness: 0.4
+        });
+        const heaterBar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.9, 0.85), heaterMat);
+        heaterBar.position.set(2.05, 0.1, 0);
+        scene.add(heaterBar);
+
+        // Rising Warm Grill Sparks & Smoke Particles
+        const emberCount = 55;
+        const emberPositions = new Float32Array(emberCount * 3);
+        const emberSpeeds = new Float32Array(emberCount);
+        for (let i = 0; i < emberCount; i++) {
+          emberPositions[i * 3] = (Math.random() - 0.5) * 2.8;
+          emberPositions[i * 3 + 1] = -1.5 + Math.random() * 3.5;
+          emberPositions[i * 3 + 2] = (Math.random() - 0.5) * 2.8;
+          emberSpeeds[i] = 0.008 + Math.random() * 0.015;
+        }
+        const emberGeo = new THREE.BufferGeometry();
+        emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
+        const emberMat = new THREE.PointsMaterial({ color: 0xffaa33, size: 0.06, transparent: true, opacity: 0.8 });
+        const embers = new THREE.Points(emberGeo, emberMat);
+        scene.add(embers);
+
+        let dragging = false;
+        let lastX = 0;
+        let spinVelocity = 0.018;
+
+        const onDown = (e) => {
+          dragging = true;
+          lastX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+          playSound('spin');
+        };
+        const onMove = (e) => {
+          if (!dragging) return;
+          const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+          spinVelocity = (x - lastX) * 0.015;
+          spitGroup.rotation.y += spinVelocity;
+          lastX = x;
+        };
+        const onUp = () => {
+          dragging = false;
+        };
+
+        const dom = renderer.domElement;
+        dom.addEventListener('mousedown', onDown);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+        dom.addEventListener('touchstart', onDown, { passive: true });
+        window.addEventListener('touchmove', onMove, { passive: true });
+        window.addEventListener('touchend', onUp);
+
+        const onResize = () => {
+          if (!mount || !renderer || !camera) return;
+          const nw = mount.clientWidth;
+          const nh = mount.clientHeight;
+          if (nw && nh) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        };
+        window.addEventListener('resize', onResize);
+
+        const clock = new THREE.Clock();
+        const loop = () => {
+          animId = requestAnimationFrame(loop);
+          const et = clock.getElapsedTime();
+          if (!dragging) {
+            spinVelocity += (0.016 - spinVelocity) * 0.04;
+            spitGroup.rotation.y += spinVelocity;
+          }
+
+          // Flicker grill heater intensity
+          const pulse = 1.25 + Math.sin(et * 7.5) * 0.25 + Math.cos(et * 13) * 0.1;
+          heaterMat.emissiveIntensity = pulse;
+          grillGlow1.intensity = 2.6 + Math.sin(et * 8) * 0.5;
+
+          // Animate rising sparks
+          const posAttr = emberGeo.attributes.position;
+          for (let i = 0; i < emberCount; i++) {
+            let py = posAttr.getY(i) + emberSpeeds[i];
+            if (py > 2.2) py = -1.5;
+            posAttr.setY(i, py);
+          }
+          posAttr.needsUpdate = true;
+
+          renderer.render(scene, camera);
+        };
+        loop();
+        startShawarmaSizzle();
+
+        activeShawarmaCleanup = () => {
+          cancelAnimationFrame(animId);
+          stopShawarmaSizzle();
+          dom.removeEventListener('mousedown', onDown);
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          dom.removeEventListener('touchstart', onDown);
+          window.removeEventListener('touchmove', onMove);
+          window.removeEventListener('touchend', onUp);
+          window.removeEventListener('resize', onResize);
+          renderer.dispose();
+        };
+      } catch (err) {
+        mount.innerHTML = `<img src="${PHOTOS.shawarmaArabic}" onerror="handleImgError(this)" class="w-full h-full object-cover" alt="Shawarma" />`;
+      }
+    }
+
+    // =========================================================================
+    // 5. PAGE RENDERERS (ALL 21+ PAGES & WORKFLOWS)
+    // =========================================================================
+    function renderProductCard(prod) {
+      const isFav = favorites.includes(prod.id);
+      const name = t(prod.nameAr, prod.nameEn);
+      const desc = t(prod.descAr, prod.descEn);
+
+      return `
+        <div class="rounded-3xl bg-surface border border-gold/20 hover:border-gold/65 overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl group animate-fade-up">
+          <div>
+            <div class="relative h-52 overflow-hidden bg-surfaceAlt cursor-pointer" onclick="navigateTo('product_detail', '${prod.id}')">
+              <img src="${prod.image}" onerror="handleImgError(this)" alt="${name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/20"></div>
+
+              <div class="absolute top-3 start-3 flex flex-col gap-1.5">
+                ${!prod.inStock ? `<span class="px-3 py-1 rounded-full bg-red-950/95 border border-red-500/60 text-red-200 text-xs font-black">${t('نفدت الكمية', 'Sold Out')}</span>` : ''}
+                ${prod.isOffer && prod.inStock ? `<span class="px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-black shadow">${t('عرض خاص', 'Special Offer')}</span>` : ''}
+              </div>
+
+              <button onclick="event.stopPropagation(); toggleFavorite('${prod.id}')" class="absolute top-3 end-3 p-2.5 rounded-full bg-black/65 hover:bg-black/85 border border-white/15 text-cream transition cursor-pointer" title="${t('المفضلة', 'Favorite')}">
+                <svg class="w-4 h-4 ${isFav ? 'text-gold fill-gold' : 'text-cream'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="p-5 space-y-2">
+              <h3 onclick="navigateTo('product_detail', '${prod.id}')" class="font-extrabold text-lg text-cream group-hover:text-gold transition cursor-pointer line-clamp-1">${name}</h3>
+              <p class="text-xs sm:text-sm text-parchment/75 line-clamp-2 leading-relaxed">${desc}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg font-black text-gold">${Number(prod.price).toFixed(2)} <span class="text-xs font-normal">${currencyLabel()}</span></span>
+                ${prod.oldPrice ? `<span class="text-xs text-white/40 line-through">${Number(prod.oldPrice).toFixed(2)}</span>` : ''}
+              </div>
+              <span class="text-[10px] text-white/45">${t('سعر تجريبي', 'Demo price')}</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="navigateTo('product_detail', '${prod.id}')" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-goldLight transition cursor-pointer">
+                ${t('تخصيص', 'Customize')}
+              </button>
+              <button ${!prod.inStock ? 'disabled' : ''} onclick="addToCart('${prod.id}')" class="px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer ${prod.inStock ? 'bg-crimson hover:bg-[#942222] text-cream border border-gold/40' : 'bg-white/5 text-white/30 cursor-not-allowed'}">
+                ${prod.inStock ? t('+ أضف', '+ Add') : t('نفد', 'Out')}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomePage() {
+      const featured = db.products.filter(p => p.featured).slice(0, 6);
+      return `
+        <div class="space-y-16 pb-12">
+          <!-- Hero + 3D Showcase -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-6 space-y-5 animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-goldLight text-xs font-bold">
+                  <span>✦</span>
+                  <span>${t(db.settings.nameAr + ' • ' + db.settings.cityAr, db.settings.nameEn + ' • ' + db.settings.cityEn)}</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-black text-cream leading-tight">
+                  ${t(db.settings.heroTitleAr, db.settings.heroTitleEn)}
+                </h1>
+
+                <p class="text-sm sm:text-base text-parchment/80 leading-relaxed">
+                  ${t(db.settings.heroSubtitleAr, db.settings.heroSubtitleEn)}
+                </p>
+
+                <div class="p-3.5 rounded-2xl bg-crimson/25 border border-gold/30 text-xs text-goldLight">
+                  ${t(db.settings.promoTextAr, db.settings.promoTextEn)}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button onclick="navigateTo('menu')" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold to-[#B58E22] text-obsidian font-black text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+                    ${t('استكشف القائمة واطلب الآن', 'Explore Menu & Order')}
+                  </button>
+                  <button onclick="navigateTo('reservations')" class="px-6 py-3.5 rounded-2xl bg-surface hover:bg-surfaceAlt border border-gold/40 text-cream font-bold text-sm transition cursor-pointer">
+                    ${t('حجز طاولة في العقبة', 'Reserve a Table')}
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3D Platter Box -->
+              <div class="lg:col-span-6">
+                <div class="rounded-3xl bg-gradient-to-b from-[#231212] to-surface border border-gold/35 overflow-hidden shadow-2xl">
+                  <div class="px-4 py-3 bg-black/45 border-b border-white/10 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-goldLight font-bold">
+                      ${t('صدر منسف ملكي 3D • اسحب للتدوير وتفقد اللحم والجميد', 'Royal 3D Mansaf Sadr • Drag to rotate & inspect')}
+                    </span>
+                    <button onclick="threeLowPower = !threeLowPower; renderAll();" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-gold font-bold cursor-pointer">
+                      ${threeLowPower ? t('تشغيل 3D', 'Enable 3D') : t('وضع خفيف', 'Lite Mode')}
+                    </button>
+                  </div>
+                  <div id="three-canvas-mount" class="w-full h-80 sm:h-96 cursor-grab active:cursor-grabbing flex items-center justify-center">
+                    ${threeLowPower ? `<img src="${PHOTOS.mansafMeat}" onerror="handleImgError(this)" class="w-full h-full object-cover" alt="Mansaf Sadr" />` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Categories Section -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex items-end justify-between">
+              <div>
+                <span class="text-xs font-bold text-gold uppercase tracking-wider">${t('الأقسام', 'Categories')}</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-cream mt-0.5">${t('تصفح أقسام المطعم', 'Browse Menu Categories')}</h2>
+              </div>
+              <button onclick="navigateTo('menu')" class="text-sm font-bold text-gold hover:underline cursor-pointer">
+                ${t('عرض الكل', 'View All')}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${db.categories.map(cat => `
+                <button onclick="navigateTo('${cat.id}')" class="group relative h-48 rounded-3xl overflow-hidden border border-gold/25 hover:border-gold text-start shadow-lg transition cursor-pointer">
+                  <img src="${cat.image}" onerror="handleImgError(this)" alt="${t(cat.nameAr, cat.nameEn)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+                  <div class="absolute bottom-4 start-4 end-4">
+                    <h3 class="text-xl font-black text-cream group-hover:text-gold transition">${t(cat.nameAr, cat.nameEn)}</h3>
+                    <p class="text-xs text-parchment/80 line-clamp-1 mt-0.5">${t(cat.descAr, cat.descEn)}</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Featured Dishes -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <span class="text-xs font-bold text-gold uppercase tracking-wider">${t('الأكثر طلباً', 'Popular Picks')}</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-cream mt-0.5">${t('أطباق مميزة من بيت الشام', 'Signature Dishes')}</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${featured.map(renderProductCard).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMenuPage(categoryFilter = null, offersOnly = false) {
+      const catObj = db.categories.find(c => c.id === categoryFilter);
+      const list = db.products.filter(p => {
+        if (offersOnly && !p.isOffer) return false;
+        if (categoryFilter && p.category !== categoryFilter) return false;
+        if (menuOnlyAvailable && !p.inStock) return false;
+        if (Number(p.price) > menuMaxPrice) return false;
+        if (menuSearch.trim()) {
+          const q = menuSearch.trim().toLowerCase();
+          return (
+            p.nameAr.toLowerCase().includes(q) ||
+            p.nameEn.toLowerCase().includes(q) ||
+            p.descAr.toLowerCase().includes(q) ||
+            p.descEn.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+
+      const title = offersOnly
+        ? t('العروض والخصومات', 'Offers & Discounts')
+        : catObj
+          ? t(catObj.nameAr, catObj.nameEn)
+          : t('قائمة الطعام الكاملة', 'Full Menu');
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          ${categoryFilter === 'shawarma' ? `
+            <div class="rounded-3xl bg-gradient-to-br from-[#26110e] via-surface to-[#1b1210] border border-gold/40 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-5 p-6 sm:p-8 space-y-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/40 border border-gold/40 text-goldLight text-xs font-extrabold">
+                  🔥 ${t('سيخ الشاورما الدمشقي الحي 3D', 'Live 3D Damascene Shawarma Spit')}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-cream leading-snug">
+                  ${t('شاورما على الجمر... تدوير حي وأزيز الشواء', 'Charcoal-Roasted Shawarma • Live Spin & Grill Sizzle')}
+                </h2>
+                <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed">
+                  ${t('اسحب سيخ الشاورما لتدويره بسرعة أو استمتع بصوت الشواء الدافئ القابل للتحكم الفوري.', 'Drag the shawarma spit to spin it faster or enjoy the controllable warm grill sizzle.')}
+                </p>
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <button id="sizzle-toggle-btn" type="button" onclick="toggleSizzleOnly()" class="px-4 py-2.5 rounded-xl bg-gold text-obsidian font-black text-xs shadow hover:brightness-110 transition cursor-pointer">
+                    ${sizzleEnabled ? t('🔥 صوت الشواء: يعمل', '🔥 Sizzle Sound: ON') : t('🔇 صوت الشواء: مكتوم', '🔇 Sizzle Sound: OFF')}
+                  </button>
+                  <button type="button" onclick="threeLowPower = !threeLowPower; renderAll();" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-goldLight font-bold text-xs cursor-pointer">
+                    ${threeLowPower ? t('تشغيل 3D', 'Enable 3D') : t('وضع خفيف', 'Lite Mode')}
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-7 relative h-72 sm:h-80 bg-black/35 border-t lg:border-t-0 lg:border-s border-gold/20">
+                <div id="shawarma-3d-mount" class="w-full h-full cursor-grab active:cursor-grabbing flex items-center justify-center">
+                  ${threeLowPower ? `<img src="${PHOTOS.shawarmaArabic}" onerror="handleImgError(this)" class="w-full h-full object-cover" alt="Shawarma" />` : ''}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="rounded-3xl bg-surface border border-gold/25 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-gold">${t(db.settings.nameAr + ' • ' + db.settings.cityAr, db.settings.nameEn + ' • ' + db.settings.cityEn)}</span>
+              <h1 class="text-3xl sm:text-4xl font-black text-cream mt-1">${title}</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigateTo('menu')" class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${!categoryFilter && !offersOnly ? 'bg-gold text-obsidian' : 'bg-white/5 text-parchment'}">${t('الكل', 'All')}</button>
+              ${db.categories.map(c => `
+                <button onclick="navigateTo('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${categoryFilter === c.id ? 'bg-gold text-obsidian' : 'bg-white/5 text-parchment'}">${t(c.nameAr, c.nameEn)}</button>
+              `).join('')}
+              <button onclick="navigateTo('offers')" class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${offersOnly ? 'bg-gold text-obsidian' : 'bg-white/5 text-parchment'}">${t('العروض', 'Offers')}</button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="rounded-2xl bg-surface border border-white/10 p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-5">
+              <input type="text" value="${menuSearch}" oninput="menuSearch = this.value; renderAll();" placeholder="${t('ابحث عن وجبة، شاورما، مشاوي...', 'Search shawarma, grills, meals...')}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream focus:outline-none focus:border-gold" />
+            </div>
+            <div class="md:col-span-4 flex items-center gap-3 px-3 py-2 rounded-xl bg-obsidian border border-white/10">
+              <span class="text-xs text-parchment/80 whitespace-nowrap">${t('الحد الأقصى:', 'Max Price:')} <strong class="text-gold">${menuMaxPrice} ${currencyLabel()}</strong></span>
+              <input type="range" min="2" max="80" step="1" value="${menuMaxPrice}" oninput="menuMaxPrice = Number(this.value); renderAll();" class="w-full accent-gold cursor-pointer" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs font-bold text-cream cursor-pointer">
+                <input type="checkbox" ${menuOnlyAvailable ? 'checked' : ''} onchange="menuOnlyAvailable = this.checked; renderAll();" class="accent-gold" />
+                <span>${t('المتوفر فقط', 'In Stock Only')}</span>
+              </label>
+            </div>
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="text-center py-14 rounded-3xl bg-surface border border-white/10 space-y-3">
+              <p class="text-parchment/75">${t('لا توجد أصناف مطابقة للبحث.', 'No matching items found.')}</p>
+              <button onclick="menuSearch=''; menuMaxPrice=80; menuOnlyAvailable=false; navigateTo('menu');" class="px-5 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs cursor-pointer">${t('إعادة ضبط الفلاتر', 'Reset Filters')}</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${list.map(renderProductCard).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderProductDetailPage() {
+      const prod = db.products.find(p => p.id === activeProductId) || db.products[0];
+      const suggested = db.products.filter(p => p.id !== prod.id && p.inStock).slice(0, 3);
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+          <button onclick="navigateTo('menu')" class="text-sm font-bold text-gold hover:underline cursor-pointer">
+            ${t('← العودة إلى القائمة', '← Back to Menu')}
+          </button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-3xl overflow-hidden border border-gold/35 bg-surface shadow-2xl">
+                <img src="${prod.image}" onerror="handleImgError(this)" alt="${t(prod.nameAr, prod.nameEn)}" class="w-full h-80 object-cover" />
+              </div>
+              <button onclick="shareProductWhatsApp('${prod.id}')" class="w-full py-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#4ADE80] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                <span>${t('مشاركة الوجبة عبر واتساب', 'Share Dish via WhatsApp')}</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-7 rounded-3xl bg-surface border border-gold/25 p-6 sm:p-8 space-y-6">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h1 class="text-2xl sm:text-3xl font-black text-cream">${t(prod.nameAr, prod.nameEn)}</h1>
+                  <p class="text-sm text-parchment/80 mt-2 leading-relaxed">${t(prod.descAr, prod.descEn)}</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-black ${prod.inStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-red-500/15 text-red-300 border border-red-500/30'}">
+                  ${prod.inStock ? t('متوفر', 'In Stock') : t('نفدت الكمية', 'Sold Out')}
+                </span>
+              </div>
+
+              <!-- Size Selector -->
+              <div class="space-y-2.5 pt-4 border-t border-white/10">
+                <label class="block text-xs font-extrabold text-goldLight">${t('اختر حجم الوجبة', 'Select Size')}</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${prod.sizes.map((s, idx) => `
+                    <label class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian border border-white/15 cursor-pointer">
+                      <span class="flex items-center gap-2 text-xs sm:text-sm font-bold text-cream">
+                        <input type="radio" name="detail-size" value="${s.id}" ${idx === 0 ? 'checked' : ''} onchange="recalcDetailPrice('${prod.id}')" class="accent-gold" />
+                        <span>${t(s.nameAr, s.nameEn)}</span>
+                      </span>
+                      <span class="text-xs font-bold text-gold">${Number(s.mod) > 0 ? `+${Number(s.mod).toFixed(2)}` : t('أساسي', 'Base')}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Add-ons Selector -->
+              <div class="space-y-2.5 pt-4 border-t border-white/10">
+                <label class="block text-xs font-extrabold text-goldLight">${t('إضافات (صلصات، بطاطا، مشروبات)', 'Add-ons (Sauces, Fries, Drinks)')}</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${db.addons.map(a => `
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-white/10 cursor-pointer text-xs sm:text-sm">
+                      <span class="flex items-center gap-2 text-parchment">
+                        <input type="checkbox" name="detail-addon" value="${a.id}" onchange="recalcDetailPrice('${prod.id}')" class="accent-gold" />
+                        <span>${t(a.nameAr, a.nameEn)}</span>
+                      </span>
+                      <span class="font-bold text-gold">+${Number(a.price).toFixed(2)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Custom Note & Quantity -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10 items-center">
+                <div class="sm:col-span-2">
+                  <input id="detail-note" type="text" placeholder="${t('ملاحظات التحضير (اختياري)', 'Preparation notes (optional)')}" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs sm:text-sm text-cream" />
+                </div>
+                <div class="flex items-center justify-between bg-obsidian px-3 py-2 rounded-xl border border-white/15">
+                  <button type="button" onclick="adjustDetailQty(-1, '${prod.id}')" class="px-2 py-1 text-gold font-black cursor-pointer">-</button>
+                  <span id="detail-qty" class="font-black text-sm text-cream">1</span>
+                  <button type="button" onclick="adjustDetailQty(1, '${prod.id}')" class="px-2 py-1 text-gold font-black cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <button ${!prod.inStock ? 'disabled' : ''} onclick="submitDetailToCart('${prod.id}')" class="w-full py-4 rounded-xl font-black text-sm sm:text-base transition cursor-pointer ${prod.inStock ? 'bg-gradient-to-r from-gold to-[#B58E22] text-obsidian shadow-lg hover:brightness-110' : 'bg-white/10 text-white/40 cursor-not-allowed'}">
+                ${prod.inStock ? `${t('إضافة إلى السلة', 'Add to Cart')} — <span id="detail-total-price">${Number(prod.price).toFixed(2)}</span> ${currencyLabel()}` : t('نفدت الكمية', 'Sold Out')}
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <h2 class="text-2xl font-black text-cream">${t('منتجات مقترحة', 'Suggested Dishes')}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              ${suggested.map(renderProductCard).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function adjustDetailQty(delta, productId) {
+      const el = document.getElementById('detail-qty');
+      if (!el) return;
+      const next = Math.max(1, (Number(el.textContent) || 1) + delta);
+      el.textContent = String(next);
+      recalcDetailPrice(productId);
+    }
+
+    function recalcDetailPrice(productId) {
+      const prod = db.products.find(p => p.id === productId);
+      const totalEl = document.getElementById('detail-total-price');
+      if (!prod || !totalEl) return;
+
+      const checkedSize = document.querySelector('input[name="detail-size"]:checked');
+      const sizeObj = prod.sizes.find(s => s.id === checkedSize?.value) || prod.sizes[0] || { mod: 0 };
+
+      const checkedAddons = Array.from(document.querySelectorAll('input[name="detail-addon"]:checked')).map(i => i.value);
+      const addonsSum = db.addons.filter(a => checkedAddons.includes(a.id)).reduce((s, a) => s + Number(a.price || 0), 0);
+
+      const qty = Math.max(1, Number(document.getElementById('detail-qty')?.textContent) || 1);
+      totalEl.textContent = ((Number(prod.price) + Number(sizeObj.mod || 0) + addonsSum) * qty).toFixed(2);
+    }
+
+    function submitDetailToCart(productId) {
+      const checkedSize = document.querySelector('input[name="detail-size"]:checked')?.value || null;
+      const checkedAddons = Array.from(document.querySelectorAll('input[name="detail-addon"]:checked')).map(i => i.value);
+      const qty = Math.max(1, Number(document.getElementById('detail-qty')?.textContent) || 1);
+      const note = document.getElementById('detail-note')?.value || '';
+      addToCart(productId, checkedSize, checkedAddons, qty, note);
+      navigateTo('cart');
+    }
+
+    function renderCartPage() {
+      const subtotal = getSubtotal();
+      const discount = getDiscountValue(subtotal);
+      const net = Math.max(0, Number((subtotal - discount).toFixed(2)));
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <h1 class="text-3xl font-black text-cream">${t('سلة المشتريات', 'Shopping Cart')}</h1>
+
+          ${cart.length === 0 ? `
+            <div class="text-center py-16 rounded-3xl bg-surface border border-white/10 space-y-4">
+              <p class="text-parchment/75">${t('السلة فارغة حالياً.', 'Your cart is currently empty.')}</p>
+              <button onclick="navigateTo('menu')" class="px-6 py-3 rounded-xl bg-gold text-obsidian font-black text-sm cursor-pointer">
+                ${t('تصفح قائمة الطعام', 'Browse Menu')}
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-8 space-y-4">
+                ${cart.map(item => `
+                  <div class="p-4 sm:p-5 rounded-2xl bg-surface border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                      <img src="${item.image}" onerror="handleImgError(this)" alt="${t(item.nameAr, item.nameEn)}" class="w-20 h-20 rounded-xl object-cover border border-gold/25 shrink-0" />
+                      <div>
+                        <h3 class="font-bold text-base text-cream">${t(item.nameAr, item.nameEn)}</h3>
+                        <p class="text-xs text-gold">${t(item.sizeAr, item.sizeEn)}</p>
+                        ${(lang === 'ar' ? item.addonsAr : item.addonsEn).length > 0 ? `
+                          <p class="text-xs text-parchment/65 mt-0.5">+ ${(lang === 'ar' ? item.addonsAr : item.addonsEn).join('، ')}</p>
+                        ` : ''}
+                        ${item.note ? `<p class="text-xs text-goldLight/80 mt-0.5">${t('ملاحظة:', 'Note:')} ${item.note}</p>` : ''}
+                        <p class="text-sm font-extrabold text-cream mt-1">
+                          ${item.unitPrice.toFixed(2)} × ${item.qty} = ${(item.unitPrice * item.qty).toFixed(2)} ${currencyLabel()}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                      <div class="flex items-center gap-2 bg-obsidian px-3 py-1.5 rounded-xl border border-white/15">
+                        <button onclick="changeCartQty('${item.uid}', -1)" class="px-1.5 text-gold font-black cursor-pointer">-</button>
+                        <span class="text-sm font-black w-5 text-center">${item.qty}</span>
+                        <button onclick="changeCartQty('${item.uid}', 1)" class="px-1.5 text-gold font-black cursor-pointer">+</button>
+                      </div>
+                      <button onclick="removeCartItem('${item.uid}')" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-bold cursor-pointer">
+                        ${t('حذف', 'Remove')}
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="lg:col-span-4 rounded-3xl bg-surface border border-gold/30 p-6 space-y-5 h-fit">
+                <h2 class="text-xl font-black text-cream">${t('ملخص السلة', 'Cart Summary')}</h2>
+
+                <div class="space-y-1.5">
+                  <div class="flex gap-2">
+                    <input id="coupon-code-input" type="text" value="${appliedCoupon ? appliedCoupon.code : ''}" placeholder="${t('كوبون (SHAM10 / AQABA20)', 'Coupon (SHAM10 / AQABA20)')}" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs sm:text-sm text-cream uppercase" />
+                    <button onclick="applyCouponCode()" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-[#942222] text-cream font-bold text-xs cursor-pointer">
+                      ${t('تطبيق', 'Apply')}
+                    </button>
+                  </div>
+                  ${appliedCoupon ? `<p class="text-xs text-emerald-400 font-bold">✓ ${appliedCoupon.code} (${appliedCoupon.discountPercent}%)</p>` : ''}
+                </div>
+
+                <div class="space-y-2 pt-3 border-t border-white/10 text-sm">
+                  <div class="flex justify-between text-parchment/80">
+                    <span>${t('المجموع الفرعي', 'Subtotal')}</span>
+                    <span>${subtotal.toFixed(2)} ${currencyLabel()}</span>
+                  </div>
+                  ${discount > 0 ? `
+                    <div class="flex justify-between text-emerald-400 font-bold">
+                      <span>${t('الخصم', 'Discount')}</span>
+                      <span>-${discount.toFixed(2)} ${currencyLabel()}</span>
+                    </div>
+                  ` : ''}
+                  <div class="flex justify-between text-xs text-white/55">
+                    <span>${t('رسوم التوصيل', 'Delivery Fee')}</span>
+                    <span>${t('تُحسب في إتمام الطلب', 'Calculated at checkout')}</span>
+                  </div>
+                  <div class="flex justify-between text-lg font-black text-gold pt-3 border-t border-white/10">
+                    <span>${t('المجموع', 'Total')}</span>
+                    <span>${net.toFixed(2)} ${currencyLabel()}</span>
+                  </div>
+                </div>
+
+                <button onclick="navigateTo('checkout')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-[#B58E22] text-obsidian font-black text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+                  ${t('إتمام الطلب', 'Proceed to Checkout')}
+                </button>
+
+                <button onclick="sendWhatsAppSummary()" class="w-full py-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#4ADE80] font-bold text-xs cursor-pointer">
+                  ${t('إرسال ملخص السلة عبر واتساب', 'Send Cart Summary via WhatsApp')}
+                </button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function applyCouponCode() {
+      const code = (document.getElementById('coupon-code-input')?.value || '').trim().toUpperCase();
+      const subtotal = getSubtotal();
+      const found = db.coupons.find(c => c.code.toUpperCase() === code && c.active);
+      if (!found) {
+        appliedCoupon = null;
+        showToast(t('كوبون الخصم غير صالح.', 'Invalid coupon code.'));
+        renderAll();
+        return;
+      }
+      if (subtotal < found.minOrder) {
+        appliedCoupon = null;
+        showToast(t(`الحد الأدنى للطلب لهذا الكوبون ${found.minOrder} د.أ`, `Minimum order for this coupon is ${found.minOrder} JOD`));
+        renderAll();
+        return;
+      }
+      appliedCoupon = found;
+      playSound('success');
+      showToast(t(`تم تطبيق خصم ${found.discountPercent}%`, `Applied ${found.discountPercent}% discount`));
+      renderAll();
+    }
+
+    function renderCheckoutPage() {
+      if (cart.length === 0) {
+        return `
+          <div class="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
+            <p class="text-parchment/80">${t('السلة فارغة ولا يمكن إتمام طلب بدون منتجات.', 'Your cart is empty.')}</p>
+            <button onclick="navigateTo('menu')" class="px-6 py-3 rounded-xl bg-gold text-obsidian font-black text-sm cursor-pointer">${t('العودة للقائمة', 'Back to Menu')}</button>
+          </div>
+        `;
+      }
+
+      const subtotal = getSubtotal();
+      const discount = getDiscountValue(subtotal);
+      const firstZone = db.deliveryZones[0] || { id: '', fee: 0 };
+      const initialFee = Number(firstZone.fee || 0);
+      const initialGrand = Math.max(0, Number((subtotal - discount + initialFee).toFixed(2)));
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <h1 class="text-3xl font-black text-cream">${t('إتمام الطلب – العقبة', 'Checkout – Aqaba')}</h1>
+
+          <form onsubmit="submitOrderForm(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 rounded-3xl bg-surface border border-white/10 p-6 sm:p-8 space-y-5">
+              <div>
+                <label class="block text-xs font-extrabold text-goldLight mb-2">${t('طريقة الاستلام', 'Fulfillment Method')}</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="flex items-center gap-2 p-3.5 rounded-xl bg-obsidian border border-gold/40 cursor-pointer text-xs sm:text-sm font-bold">
+                    <input type="radio" name="order-type" value="delivery" checked onchange="recalcCheckoutTotal()" class="accent-gold" />
+                    <span>${t('توصيل داخل العقبة', 'Aqaba Delivery')}</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3.5 rounded-xl bg-obsidian border border-white/15 cursor-pointer text-xs sm:text-sm font-bold">
+                    <input type="radio" name="order-type" value="pickup" onchange="recalcCheckoutTotal()" class="accent-gold" />
+                    <span>${t('استلام من المطعم', 'Restaurant Pickup')}</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('الاسم الكامل *', 'Full Name *')}</label>
+                  <input id="co-name" required type="text" value="${user?.name || ''}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                </div>
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('رقم الهاتف *', 'Phone Number *')}</label>
+                  <input id="co-phone" required type="tel" value="${user?.phone || ''}" placeholder="079XXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                </div>
+              </div>
+
+              <div id="co-delivery-fields" class="space-y-4">
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('منطقة التوصيل في العقبة *', 'Aqaba Delivery Zone *')}</label>
+                  <select id="co-zone" onchange="recalcCheckoutTotal()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream">
+                    ${db.deliveryZones.map(z => `
+                      <option value="${z.id}">${t(z.nameAr, z.nameEn)} (${Number(z.fee).toFixed(2)} ${currencyLabel()})</option>
+                    `).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('تفاصيل العنوان *', 'Address Details *')}</label>
+                  <input id="co-address" required type="text" placeholder="${t('الشارع، رقم البناية، معلم واضح...', 'Street, building, landmark...')}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('وقت الطلب', 'Order Time')}</label>
+                  <select id="co-time" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream">
+                    <option value="فوري (ASAP)">${t('فوري (أسرع وقت)', 'Immediate (ASAP)')}</option>
+                    <option value="خلال ساعة">${t('خلال ساعة', 'Within 1 Hour')}</option>
+                    <option value="لاحقاً اليوم">${t('لاحقاً اليوم', 'Later Today')}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('طريقة الدفع', 'Payment Method')}</label>
+                  <select id="co-payment" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream">
+                    <option value="cod">${t('الدفع عند الاستلام', 'Cash on Delivery')}</option>
+                    <option value="online_pending" disabled>${t('الدفع الإلكتروني (يتطلب بوابة دفع حقيقية)', 'Online Card (Requires Gateway)')}</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-parchment/80 mb-1">${t('ملاحظات للمطعم', 'Notes for Restaurant')}</label>
+                <textarea id="co-notes" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream"></textarea>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-3xl bg-surface border border-gold/30 p-6 space-y-4 h-fit">
+              <h2 class="text-xl font-black text-cream">${t('فاتورة الطلب', 'Order Total')}</h2>
+              <div class="space-y-2 text-sm border-b border-white/10 pb-3">
+                <div class="flex justify-between text-parchment/80">
+                  <span>${t('المجموع الفرعي', 'Subtotal')}</span>
+                  <span>${subtotal.toFixed(2)} ${currencyLabel()}</span>
+                </div>
+                ${discount > 0 ? `
+                  <div class="flex justify-between text-emerald-400 font-bold">
+                    <span>${t('الخصم', 'Discount')}</span>
+                    <span>-${discount.toFixed(2)} ${currencyLabel()}</span>
+                  </div>
+                ` : ''}
+                <div class="flex justify-between text-parchment/80">
+                  <span>${t('رسوم التوصيل', 'Delivery Fee')}</span>
+                  <span id="co-fee-display">${initialFee.toFixed(2)} ${currencyLabel()}</span>
+                </div>
+              </div>
+
+              <div class="flex justify-between text-xl font-black text-gold">
+                <span>${t('الإجمالي النهائي', 'Grand Total')}</span>
+                <span id="co-grand-display">${initialGrand.toFixed(2)} ${currencyLabel()}</span>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-gold to-[#B58E22] text-obsidian font-black text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+                ${t('تأكيد الطلب الآن', 'Place Order Now')}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function recalcCheckoutTotal() {
+      const type = document.querySelector('input[name="order-type"]:checked')?.value || 'delivery';
+      const delFields = document.getElementById('co-delivery-fields');
+      const addrInput = document.getElementById('co-address');
+
+      if (delFields) delFields.classList.toggle('hidden', type !== 'delivery');
+      if (addrInput) addrInput.required = (type === 'delivery');
+
+      const subtotal = getSubtotal();
+      const discount = getDiscountValue(subtotal);
+      let fee = 0;
+      if (type === 'delivery') {
+        const zoneId = document.getElementById('co-zone')?.value;
+        const zone = db.deliveryZones.find(z => z.id === zoneId);
+        fee = Number(zone?.fee || 0);
+      }
+      const grand = Math.max(0, Number((subtotal - discount + fee).toFixed(2)));
+      const feeEl = document.getElementById('co-fee-display');
+      const grandEl = document.getElementById('co-grand-display');
+      if (feeEl) feeEl.textContent = `${fee.toFixed(2)} ${currencyLabel()}`;
+      if (grandEl) grandEl.textContent = `${grand.toFixed(2)} ${currencyLabel()}`;
+    }
+
+    function submitOrderForm(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const customerName = (document.getElementById('co-name')?.value || '').trim();
+      const phone = (document.getElementById('co-phone')?.value || '').trim();
+      const orderType = document.querySelector('input[name="order-type"]:checked')?.value || 'delivery';
+      const zoneId = document.getElementById('co-zone')?.value || '';
+      const zone = db.deliveryZones.find(z => z.id === zoneId);
+      const rawAddr = (document.getElementById('co-address')?.value || '').trim();
+
+      if (!customerName || !phone || (orderType === 'delivery' && !rawAddr)) {
+        showToast(t('يرجى تعبئة الحقول المطلوبة.', 'Please fill all required fields.'));
+        return;
+      }
+
+      const subtotal = getSubtotal();
+      const discount = getDiscountValue(subtotal);
+      const deliveryFee = orderType === 'delivery' ? Number(zone?.fee || 0) : 0;
+      const total = Math.max(0, Number((subtotal - discount + deliveryFee).toFixed(2)));
+      const orderId = 'BSH-2026-' + Math.floor(1010 + Math.random() * 8980);
+
+      const newOrder = {
+        id: orderId,
+        customerName,
+        phone,
+        orderType,
+        zoneId,
+        address: orderType === 'delivery' ? `${zone ? t(zone.nameAr, zone.nameEn) : ''} - ${rawAddr}` : t('استلام من المطعم', 'Restaurant Pickup'),
+        notes: (document.getElementById('co-notes')?.value || '').trim(),
+        orderTime: document.getElementById('co-time')?.value || 'فوري (ASAP)',
+        paymentMethod: 'cod',
+        items: JSON.parse(JSON.stringify(cart)),
+        subtotal,
+        deliveryFee,
+        discount,
+        total,
+        status: 'new',
+        createdAt: new Date().toISOString()
+      };
+
+      db.orders.unshift(newOrder);
+      saveDB();
+
+      const earnedPoints = Math.max(10, Math.round(total * Number(db.settings.pointsPerCurrency || 10)));
+      loyaltyPoints += earnedPoints;
+      cart = [];
+      appliedCoupon = null;
+      trackedOrderId = orderId;
+      persistClientState();
+      updateBadges();
+
+      playSound('success');
+      showToast(t(`تم تأكيد الطلب رقم ${orderId} (+${earnedPoints} نقطة ولاء)`, `Order ${orderId} confirmed (+${earnedPoints} loyalty pts)`));
+      navigateTo('track');
+    }
+
+    function renderTrackPage() {
+      const ord = db.orders.find(o => o.id === trackedOrderId) || db.orders[0];
+      const activeStages = ORDER_STATUSES.filter(s => s.id !== 'cancelled');
+      const currentIdx = ord ? activeStages.findIndex(s => s.id === ord.status) : -1;
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="text-center space-y-2">
+            <h1 class="text-3xl font-black text-cream">${t('تتبع الطلب', 'Order Tracking')}</h1>
+            <p class="text-xs sm:text-sm text-parchment/75">${t('متابعة حالة الطلب عبر المراحل الست المعتمدة في النظام.', 'Track order progress across all 6 system stages.')}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 justify-center">
+            <input id="track-search-input" type="text" value="${trackedOrderId}" placeholder="BSH-2026-1001" class="px-4 py-2.5 rounded-xl bg-surface border border-gold/35 text-sm text-cream font-mono" />
+            <button onclick="trackedOrderId = (document.getElementById('track-search-input')?.value || '').trim(); renderAll();" class="px-5 py-2.5 rounded-xl bg-gold text-obsidian font-black text-xs sm:text-sm cursor-pointer">
+              ${t('بحث', 'Track')}
+            </button>
+            ${db.orders.slice(0, 3).map(o => `
+              <button onclick="trackedOrderId = '${o.id}'; renderAll();" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-goldLight cursor-pointer">
+                ${o.id}
+              </button>
+            `).join('')}
+          </div>
+
+          ${!ord ? `
+            <div class="text-center py-12 rounded-3xl bg-surface border border-white/10 text-parchment/70">
+              ${t('لم يتم العثور على طلب بهذا الرقم.', 'No order found with this ID.')}
+            </div>
+          ` : `
+            <div class="rounded-3xl bg-surface border border-gold/30 p-6 sm:p-8 space-y-6 shadow-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                  <span class="font-mono text-xs font-bold text-gold">${ord.id}</span>
+                  <h2 class="text-xl font-black text-cream mt-0.5">${ord.customerName} (${ord.phone})</h2>
+                  <p class="text-xs text-parchment/70 mt-0.5">${ord.address}</p>
+                </div>
+                <div class="text-end">
+                  <span class="text-xl font-black text-gold">${Number(ord.total).toFixed(2)} ${currencyLabel()}</span>
+                  <span class="block text-xs text-goldLight font-bold mt-0.5">
+                    ${t(ORDER_STATUSES.find(s => s.id === ord.status)?.ar || ord.status, ORDER_STATUSES.find(s => s.id === ord.status)?.en || ord.status)}
+                  </span>
+                </div>
+              </div>
+
+              ${ord.status === 'cancelled' ? `
+                <div class="p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-200 text-center font-bold text-sm">
+                  ${t('هذا الطلب ملغي.', 'This order is cancelled.')}
+                </div>
+              ` : `
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                  ${activeStages.map((st, idx) => {
+                    const done = idx <= currentIdx;
+                    const isCurrent = idx === currentIdx;
+                    return `
+                      <div class="p-3.5 rounded-2xl border text-center ${isCurrent ? 'bg-gold/20 border-gold text-cream font-black' : done ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300 font-bold' : 'bg-obsidian border-white/10 text-white/40'}">
+                        <span class="text-xs block">${t(st.ar, st.en)}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+
+              <div class="space-y-2 pt-3 border-t border-white/10">
+                <h3 class="text-xs font-extrabold text-goldLight">${t('تفاصيل الوجبات', 'Order Items')}</h3>
+                ${ord.items.map(it => `
+                  <div class="flex justify-between text-xs sm:text-sm text-parchment/85">
+                    <span>${it.qty}× ${t(it.nameAr, it.nameEn)} (${t(it.sizeAr, it.sizeEn)})</span>
+                    <span>${(it.unitPrice * it.qty).toFixed(2)} ${currencyLabel()}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="reorderPastOrder('${ord.id}')" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-[#942222] text-cream font-bold text-xs cursor-pointer">
+                  ${t('إعادة الطلب بنقرة واحدة', 'Reorder in One Tap')}
+                </button>
+                <button onclick="sendWhatsAppSummary(db.orders.find(x => x.id === '${ord.id}'))" class="px-5 py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#4ADE80] font-bold text-xs cursor-pointer">
+                  ${t('إرسال تفاصيل الطلب عبر واتساب', 'Send Order via WhatsApp')}
+                </button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function reorderPastOrder(orderId) {
+      const ord = db.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.items.forEach(it => {
+        cart.push({
+          uid: 'reorder-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          productId: it.productId || 'p-1',
+          nameAr: it.nameAr,
+          nameEn: it.nameEn,
+          image: it.image || PHOTOS.shawarmaArabic,
+          sizeAr: it.sizeAr,
+          sizeEn: it.sizeEn,
+          addonsAr: it.addonsAr || [],
+          addonsEn: it.addonsEn || [],
+          qty: it.qty,
+          unitPrice: it.unitPrice,
+          note: it.note || ''
+        });
+      });
+      persistClientState();
+      updateBadges();
+      showToast(t('تمت إضافة وجبات الطلب السابق إلى السلة', 'Previous order items added to cart'));
+      navigateTo('cart');
+    }
+
+    function renderLoginPage(registerMode = false) {
+      return `
+        <div class="max-w-md mx-auto px-4 py-14">
+          <form onsubmit="handleAuthSubmit(event, ${registerMode})" class="rounded-3xl bg-surface border border-gold/30 p-8 space-y-5 shadow-2xl">
+            <h1 class="text-2xl font-black text-cream text-center">
+              ${registerMode ? t('إنشاء حساب عميل جديد', 'Create Account') : t('تسجيل الدخول', 'Sign In')}
+            </h1>
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('الاسم الكامل *', 'Full Name *')}</label>
+              <input id="auth-name" required type="text" value="${user?.name || ''}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('رقم الهاتف *', 'Phone Number *')}</label>
+              <input id="auth-phone" required type="tel" value="${user?.phone || ''}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('البريد الإلكتروني', 'Email')}</label>
+              <input id="auth-email" type="email" value="${user?.email || ''}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gold text-obsidian font-black text-sm cursor-pointer">
+              ${registerMode ? t('إنشاء الحساب', 'Register') : t('دخول', 'Sign In')}
+            </button>
+            <button type="button" onclick="navigateTo('${registerMode ? 'login' : 'profile'}')" class="w-full text-xs text-gold hover:underline cursor-pointer">
+              ${t('الانتقال إلى حساب العميل', 'Go to Customer Account')}
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleAuthSubmit(e, isReg) {
+      e.preventDefault();
+      user = {
+        name: (document.getElementById('auth-name')?.value || '').trim(),
+        phone: (document.getElementById('auth-phone')?.value || '').trim(),
+        email: (document.getElementById('auth-email')?.value || '').trim()
+      };
+      persistClientState();
+      showToast(t(isReg ? 'تم إنشاء الحساب بنجاح' : 'تم تسجيل الدخول بنجاح', isReg ? 'Account created' : 'Signed in successfully'));
+      navigateTo('profile');
+    }
+
+    function renderProfilePage() {
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="rounded-3xl bg-surface border border-gold/30 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-gold">${t('حساب العميل ونقاط الولاء', 'Customer Account & Loyalty')}</span>
+              <h1 class="text-2xl sm:text-3xl font-black text-cream mt-0.5">${user ? user.name : t('زائر بيت الشام', 'Bayt Al-Sham Guest')}</h1>
+              <p class="text-xs text-parchment/70 mt-1">${user ? `${user.phone || ''} • ${user.email || ''}` : t('احفظ بياناتك أو سجل دخولك لتسهيل الطلبات.', 'Save your details for faster ordering.')}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-5 py-3 rounded-2xl bg-gold/15 border border-gold/40 text-center">
+                <span class="block text-xs text-goldLight">${t('نقاط الولاء', 'Loyalty Points')}</span>
+                <span class="text-2xl font-black text-gold">${loyaltyPoints}</span>
+              </div>
+              <button onclick="navigateTo('login')" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-cream cursor-pointer">
+                ${t('تعديل / تسجيل', 'Edit / Auth')}
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h2 class="text-xl font-black text-cream">${t('الطلبات السابقة والحالية', 'Orders History')}</h2>
+            ${db.orders.map(o => `
+              <div class="p-4 sm:p-5 rounded-2xl bg-surface border border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-xs font-bold text-gold">${o.id}</span>
+                  <h3 class="font-bold text-sm text-cream mt-0.5">${o.address}</h3>
+                  <span class="text-xs text-parchment/60">${Number(o.total).toFixed(2)} ${currencyLabel()}</span>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="trackedOrderId='${o.id}'; navigateTo('track');" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-goldLight cursor-pointer">
+                    ${t('تتبع', 'Track')}
+                  </button>
+                  <button onclick="reorderPastOrder('${o.id}')" class="px-3.5 py-2 rounded-xl bg-crimson hover:bg-[#942222] text-cream text-xs font-bold cursor-pointer">
+                    ${t('إعادة طلب', 'Reorder')}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFavoritesPage() {
+      const favList = db.products.filter(p => favorites.includes(p.id));
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <h1 class="text-3xl font-black text-cream">${t('المفضلة', 'Favorites')} (${favList.length})</h1>
+          ${favList.length === 0 ? `
+            <div class="text-center py-14 rounded-3xl bg-surface border border-white/10 text-parchment/70">
+              ${t('لا توجد وجبات في المفضلة بعد.', 'No favorite dishes yet.')}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${favList.map(renderProductCard).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderReservationsPage() {
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div>
+            <h1 class="text-3xl font-black text-cream">${t('حجز طاولة – العقبة', 'Table Reservation – Aqaba')}</h1>
+            <p class="text-xs sm:text-sm text-parchment/75 mt-1">${t('احجز جلستك في مطعم بيت الشام بالعقبة.', 'Reserve your table at Bayt Al-Sham Aqaba.')}</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <form onsubmit="submitReservation(event)" class="lg:col-span-6 rounded-3xl bg-surface border border-gold/25 p-6 space-y-4">
+              <div>
+                <label class="block text-xs text-parchment/80 mb-1">${t('اسم الضيف *', 'Guest Name *')}</label>
+                <input id="res-name" required type="text" value="${user?.name || ''}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+              </div>
+              <div>
+                <label class="block text-xs text-parchment/80 mb-1">${t('رقم الهاتف *', 'Phone *')}</label>
+                <input id="res-phone" required type="tel" value="${user?.phone || ''}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('التاريخ', 'Date')}</label>
+                  <input id="res-date" required type="date" value="${new Date().toISOString().split('T')[0]}" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                </div>
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('الوقت', 'Time')}</label>
+                  <input id="res-time" required type="time" value="20:00" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('عدد الضيوف', 'Guests')}</label>
+                  <input id="res-guests" type="number" min="1" max="30" value="4" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                </div>
+                <div>
+                  <label class="block text-xs text-parchment/80 mb-1">${t('نوع الجلسة', 'Seating')}</label>
+                  <select id="res-seating" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream">
+                    <option value="جلسة عائلية دمشقية">${t('جلسة عائلية دمشقية', 'Damascene Family')}</option>
+                    <option value="الصالة الرئيسية">${t('الصالة الرئيسية', 'Main Dining Hall')}</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-[#B58E22] text-obsidian font-black text-sm cursor-pointer">
+                ${t('تأكيد حجز الطاولة', 'Confirm Reservation')}
+              </button>
+            </form>
+
+            <div class="lg:col-span-6 rounded-3xl bg-surface border border-white/10 p-6 space-y-4">
+              <h2 class="text-lg font-black text-cream">${t('الحجوزات المسجلة', 'Recorded Reservations')}</h2>
+              ${db.reservations.map(r => `
+                <div class="p-4 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="text-xs font-mono text-gold">${r.id}</span>
+                    <h3 class="font-bold text-sm text-cream">${r.guestName} (${r.guests} ${t('ضيوف', 'guests')})</h3>
+                    <p class="text-xs text-parchment/65">${r.date} • ${r.timeSlot} • ${r.seating}</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold">${r.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      const resObj = {
+        id: 'RES-' + Math.floor(510 + Math.random() * 480),
+        guestName: (document.getElementById('res-name')?.value || '').trim(),
+        phone: (document.getElementById('res-phone')?.value || '').trim(),
+        date: document.getElementById('res-date')?.value || '',
+        timeSlot: document.getElementById('res-time')?.value || '20:00',
+        guests: Number(document.getElementById('res-guests')?.value || 2),
+        seating: document.getElementById('res-seating')?.value || '',
+        status: 'confirmed'
+      };
+      db.reservations.unshift(resObj);
+      saveDB();
+      playSound('success');
+      showToast(t(`تم تسجيل الحجز رقم ${resObj.id}`, `Reservation ${resObj.id} recorded`));
+      renderAll();
+    }
+
+    function renderInfoPage(page) {
+      if (page === 'about') {
+        return `
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+            <h1 class="text-3xl font-black text-cream">${t('معلومات المطعم', 'About Restaurant')}</h1>
+            <div class="rounded-3xl bg-surface border border-gold/25 p-6 sm:p-8 space-y-4 text-sm sm:text-base text-parchment/85 leading-relaxed">
+              <p>${t('مطعم بيت الشام في العقبة يقدم المأكولات الشامية والحلبية المتنوعة مع تجربة طلب إلكتروني متكاملة وتوصيل لمناطق العقبة ولوحة تحكم لإدارة المنتجات والأسعار والطلبات.', 'Bayt Al-Sham in Aqaba serves Damascene and Aleppo specialties with an integrated e-commerce storefront, Aqaba delivery zones, and live admin controls.')}</p>
+              <p class="text-xs text-goldLight bg-gold/10 border border-gold/25 p-4 rounded-2xl">${t(db.settings.addressAr, db.settings.addressEn)} • ${t(db.settings.hoursAr, db.settings.hoursEn)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (page === 'contact') {
+        return `
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+            <h1 class="text-3xl font-black text-cream">${t('اتصل بنا', 'Contact Us')}</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-surface border border-gold/25 p-6 space-y-3 text-sm">
+                <p><strong class="text-gold">${t('العنوان:', 'Address:')}</strong> ${t(db.settings.addressAr, db.settings.addressEn)}</p>
+                <p><strong class="text-gold">${t('الهاتف:', 'Phone:')}</strong> <span dir="ltr">${db.settings.phone}</span></p>
+                <p><strong class="text-gold">${t('ساعات العمل:', 'Hours:')}</strong> ${t(db.settings.hoursAr, db.settings.hoursEn)}</p>
+                <button onclick="sendWhatsAppSummary()" class="mt-2 w-full py-3 rounded-xl bg-[#25D366] text-obsidian font-black text-xs cursor-pointer">
+                  ${t('تواصل عبر واتساب', 'Chat on WhatsApp')}
+                </button>
+              </div>
+              <form onsubmit="event.preventDefault(); showToast(t('تم إرسال رسالتك بنجاح', 'Message sent successfully')); this.reset();" class="rounded-3xl bg-surface border border-white/10 p-6 space-y-3">
+                <input required type="text" placeholder="${t('الاسم', 'Name')}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                <input required type="tel" placeholder="${t('رقم الهاتف', 'Phone')}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+                <textarea required rows="3" placeholder="${t('رسالتك...', 'Your message...')}" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-black text-xs cursor-pointer">${t('إرسال', 'Send')}</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (page === 'faq') {
+        const faqs = [
+          { qAr: 'كيف يتم احتساب رسوم التوصيل داخل العقبة؟', qEn: 'How is Aqaba delivery fee calculated?', aAr: 'يتم اختيار منطقة التوصيل في العقبة أثناء إتمام الطلب وظهور الرسوم قبل التأكيد، وهي قابلة للتعديل من لوحة الإدارة.', aEn: 'Select your Aqaba zone at checkout to view and calculate delivery fees before confirming; editable in Admin.' },
+          { qAr: 'هل البيانات المعروضة حالياً نهائية؟', qEn: 'Is the current data final?', aAr: 'البيانات الحالية تجريبية وقابلة للتحديث مباشرة من لوحة الإدارة؛ والربط الخارجي لقاعدة بيانات سحابية أو بوابة دفع يتم عند التجهيز للإطلاق الفعلي.', aEn: 'Current items are demo data editable via Admin; external cloud DB or payment gateway integrations are configured for live production.' }
+        ];
+        return `
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+            <h1 class="text-3xl font-black text-cream">${t('الأسئلة الشائعة', 'Frequently Asked Questions')}</h1>
+            <div class="space-y-4">
+              ${faqs.map(f => `
+                <div class="p-5 rounded-2xl bg-surface border border-gold/20 space-y-2">
+                  <h3 class="font-bold text-base text-gold">${t(f.qAr, f.qEn)}</h3>
+                  <p class="text-sm text-parchment/80 leading-relaxed">${t(f.aAr, f.aEn)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <h1 class="text-3xl font-black text-cream">${t('سياسة الخصوصية والشروط', 'Privacy Policy & Terms')}</h1>
+          <div class="rounded-3xl bg-surface border border-white/10 p-6 sm:p-8 space-y-3 text-sm text-parchment/80 leading-relaxed">
+            <p>${t('تُستخدم بيانات الطلبات والعناوين لتنفيذ طلبات التوصيل والاستلام في العقبة فقط.', 'Order and address details are used solely to fulfill Aqaba delivery and pickup orders.')}</p>
+            <p>${t('جميع الأسعار والأرقام ورسوم التوصيل الحالية بيانات تجريبية قابلة للتعديل من لوحة الإدارة.', 'All current prices, phone numbers, and delivery fees are demo placeholders editable from the Admin Dashboard.')}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. ADMIN DASHBOARD (DEMO PASSWORD: admin2026 + QUICK PREVIEW + READINESS)
+    // =========================================================================
+    function renderAdminPage() {
+      if (!adminUnlocked) {
+        return `
+          <div class="max-w-md mx-auto px-4 py-16">
+            <form onsubmit="unlockAdminForm(event)" class="rounded-3xl bg-surface border border-gold/35 p-8 space-y-5 shadow-2xl">
+              <h1 class="text-2xl font-black text-cream text-center">${t('لوحة الإدارة', 'Admin Dashboard')}</h1>
+              <p class="text-xs text-center text-goldLight bg-white/5 border border-white/10 p-3 rounded-xl">
+                ${t('رمز الدخول التجريبي: admin2026', 'Demo Password: admin2026')}
+              </p>
+              <input id="admin-pass-input" type="password" required placeholder="admin2026" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gold text-obsidian font-black text-sm cursor-pointer">
+                ${t('دخول لوحة الإدارة', 'Sign In to Admin')}
+              </button>
+              <button type="button" onclick="adminUnlocked = true; sessionStorage.setItem('bayt_al_sham_admin','1'); renderAll();" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-goldLight cursor-pointer">
+                ${t('معاينة سريعة للوحة الإدارة', 'Quick Admin Preview')}
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      const revenue = db.orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + Number(o.total || 0), 0);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-3xl font-black text-cream">${t('لوحة إدارة بيت الشام', 'Bayt Al-Sham Admin')}</h1>
+              <p class="text-xs text-parchment/70 mt-0.5">${t('أي تعديل هنا ينعكس فوراً على المتجر وصفحات الطلب والتتبع.', 'Changes here update the storefront, checkout, and tracking immediately.')}</p>
+            </div>
+            <button onclick="adminUnlocked = false; sessionStorage.removeItem('bayt_al_sham_admin'); renderAll();" class="px-4 py-2 rounded-xl bg-red-500/15 border border-red-500/35 text-red-200 text-xs font-bold cursor-pointer">
+              ${t('قفل الإدارة', 'Lock Admin')}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-surface border border-gold/25">
+              <span class="text-xs text-white/55">${t('المبيعات (تجريبي)', 'Revenue (Demo)')}</span>
+              <p class="text-2xl font-black text-gold mt-1">${revenue.toFixed(2)} ${currencyLabel()}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-surface border border-white/10">
+              <span class="text-xs text-white/55">${t('الطلبات', 'Orders')}</span>
+              <p class="text-2xl font-black text-cream mt-1">${db.orders.length}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-surface border border-white/10">
+              <span class="text-xs text-white/55">${t('المنتجات', 'Products')}</span>
+              <p class="text-2xl font-black text-cream mt-1">${db.products.length}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-surface border border-white/10">
+              <span class="text-xs text-white/55">${t('مناطق العقبة', 'Aqaba Zones')}</span>
+              <p class="text-2xl font-black text-cream mt-1">${db.deliveryZones.length}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+            <button onclick="adminTab='orders'; renderAll();" class="px-4 py-2 rounded-xl text-xs font-black cursor-pointer ${adminTab==='orders' ? 'bg-gold text-obsidian' : 'bg-surface text-parchment'}">${t('الطلبات', 'Orders')}</button>
+            <button onclick="adminTab='products'; renderAll();" class="px-4 py-2 rounded-xl text-xs font-black cursor-pointer ${adminTab==='products' ? 'bg-gold text-obsidian' : 'bg-surface text-parchment'}">${t('المنتجات والأسعار', 'Products & Prices')}</button>
+            <button onclick="adminTab='zones'; renderAll();" class="px-4 py-2 rounded-xl text-xs font-black cursor-pointer ${adminTab==='zones' ? 'bg-gold text-obsidian' : 'bg-surface text-parchment'}">${t('مناطق التوصيل والكوبونات', 'Zones & Coupons')}</button>
+            <button onclick="adminTab='settings'; renderAll();" class="px-4 py-2 rounded-xl text-xs font-black cursor-pointer ${adminTab==='settings' ? 'bg-gold text-obsidian' : 'bg-surface text-parchment'}">${t('إعدادات المطعم', 'Settings')}</button>
+            <button onclick="adminTab='readiness'; renderAll();" class="px-4 py-2 rounded-xl text-xs font-black cursor-pointer ${adminTab==='readiness' ? 'bg-gold text-obsidian' : 'bg-surface text-parchment'}">${t('جاهزية الإطلاق', 'Launch Readiness')}</button>
+          </div>
+
+          ${adminTab === 'orders' ? renderAdminOrdersTab() : ''}
+          ${adminTab === 'products' ? renderAdminProductsTab() : ''}
+          ${adminTab === 'zones' ? renderAdminZonesTab() : ''}
+          ${adminTab === 'settings' ? renderAdminSettingsTab() : ''}
+          ${adminTab === 'readiness' ? renderAdminReadinessTab() : ''}
+        </div>
+      `;
+    }
+
+    function unlockAdminForm(e) {
+      e.preventDefault();
+      const val = (document.getElementById('admin-pass-input')?.value || '').trim();
+      if (val === 'admin2026') {
+        adminUnlocked = true;
+        sessionStorage.setItem('bayt_al_sham_admin', '1');
+        showToast(t('تم فتح لوحة الإدارة', 'Admin unlocked'));
+        renderAll();
+      } else {
+        showToast(t('رمز المرور غير صحيح (استخدم admin2026)', 'Invalid password (use admin2026)'));
+      }
+    }
+
+    function renderAdminOrdersTab() {
+      return `
+        <div class="space-y-3">
+          ${db.orders.map(o => `
+            <div class="p-4 sm:p-5 rounded-2xl bg-surface border border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs font-bold text-gold">${o.id}</span>
+                <h3 class="font-bold text-sm text-cream">${o.customerName} — ${o.phone}</h3>
+                <p class="text-xs text-parchment/65">${o.address} • ${Number(o.total).toFixed(2)} ${currencyLabel()}</p>
+              </div>
+              <select onchange="updateOrderStatusAdmin('${o.id}', this.value)" class="px-3 py-2 rounded-xl bg-obsidian border border-gold/40 text-xs font-bold text-cream">
+                ${ORDER_STATUSES.map(st => `<option value="${st.id}" ${o.status === st.id ? 'selected' : ''}>${t(st.ar, st.en)}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function updateOrderStatusAdmin(orderId, status) {
+      const ord = db.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = status;
+      saveDB();
+      showToast(t(`تم تحديث حالة الطلب ${orderId}`, `Updated status for ${orderId}`));
+    }
+
+    function renderAdminProductsTab() {
+      return `
+        <div class="space-y-6">
+          <form onsubmit="addNewProductAdmin(event)" class="p-5 rounded-2xl bg-surface border border-gold/25 grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <input id="np-ar" required type="text" placeholder="${t('الاسم بالعربية *', 'Arabic Name *')}" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-cream" />
+            <input id="np-en" type="text" placeholder="${t('الاسم بالإنجليزية', 'English Name')}" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-cream" />
+            <select id="np-cat" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-cream">
+              ${db.categories.map(c => `<option value="${c.id}">${t(c.nameAr, c.nameEn)}</option>`).join('')}
+            </select>
+            <input id="np-price" required type="number" step="0.05" min="0.1" placeholder="${t('السعر *', 'Price *')}" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-cream" />
+            <button type="submit" class="py-2.5 px-4 rounded-xl bg-gold text-obsidian font-black text-xs cursor-pointer">
+              ${t('+ إضافة وجبة', '+ Add Dish')}
+            </button>
+          </form>
+
+          <div class="space-y-2.5">
+            ${db.products.map(p => `
+              <div class="p-4 rounded-2xl bg-surface border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <img src="${p.image}" onerror="handleImgError(this)" alt="${p.nameEn}" class="w-12 h-12 rounded-xl object-cover" />
+                  <div>
+                    <h4 class="font-bold text-sm text-cream">${t(p.nameAr, p.nameEn)}</h4>
+                    <span class="text-[11px] text-white/50">${p.category}</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <input type="number" step="0.25" value="${p.price}" onchange="updateProductPriceAdmin('${p.id}', this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-obsidian border border-white/15 text-xs font-bold text-gold" />
+                  <button onclick="toggleProductStockAdmin('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${p.inStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-red-500/15 text-red-300 border border-red-500/30'}">
+                    ${p.inStock ? t('متوفر', 'In Stock') : t('نفدت الكمية', 'Sold Out')}
+                  </button>
+                  <button onclick="deleteProductAdmin('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-300 text-xs font-bold cursor-pointer">
+                    ${t('حذف', 'Delete')}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addNewProductAdmin(e) {
+      e.preventDefault();
+      const nameAr = (document.getElementById('np-ar')?.value || '').trim();
+      const nameEn = (document.getElementById('np-en')?.value || '').trim() || nameAr;
+      const category = document.getElementById('np-cat')?.value || 'shawarma';
+      const price = Number(document.getElementById('np-price')?.value || 0);
+      if (!nameAr || price <= 0) return;
+
+      const catObj = db.categories.find(c => c.id === category);
+      db.products.unshift({
+        id: 'p-' + Date.now(),
+        category,
+        nameAr,
+        nameEn,
+        image: catObj?.image || PHOTOS.mixedGrill,
+        descAr: 'وجبة شامية محضرة طازجة من مطبخ بيت الشام.',
+        descEn: 'Freshly prepared Damascene specialty from Bayt Al-Sham.',
+        price,
+        oldPrice: null,
+        featured: true,
+        isOffer: false,
+        inStock: true,
+        sizes: [{ id: 'reg', nameAr: 'عادي', nameEn: 'Regular', mod: 0 }]
+      });
+      saveDB();
+      showToast(t('تمت إضافة المنتج الجديد', 'New product added'));
+      renderAll();
+    }
+
+    function updateProductPriceAdmin(prodId, val) {
+      const prod = db.products.find(p => p.id === prodId);
+      if (!prod) return;
+      prod.price = Math.max(0, Number(val) || 0);
+      saveDB();
+      showToast(t('تم تحديث السعر', 'Price updated'));
+    }
+
+    function toggleProductStockAdmin(prodId) {
+      const prod = db.products.find(p => p.id === prodId);
+      if (!prod) return;
+      prod.inStock = !prod.inStock;
+      saveDB();
+      renderAll();
+    }
+
+    function deleteProductAdmin(prodId) {
+      db.products = db.products.filter(p => p.id !== prodId);
+      saveDB();
+      showToast(t('تم حذف المنتج', 'Product deleted'));
+      renderAll();
+    }
+
+    function renderAdminZonesTab() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-surface border border-white/10 p-5 space-y-4">
+            <h3 class="font-black text-base text-gold">${t('مناطق التوصيل في العقبة ورسومها', 'Aqaba Delivery Zones & Fees')}</h3>
+            <form onsubmit="addZoneAdmin(event)" class="flex gap-2">
+              <input id="nz-ar" required type="text" placeholder="${t('اسم المنطقة بالعقبة', 'Zone Name')}" class="flex-1 px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-cream" />
+              <input id="nz-fee" required type="number" step="0.25" min="0" placeholder="${t('الرسوم', 'Fee')}" class="w-24 px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-cream" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-obsidian font-black text-xs cursor-pointer">+</button>
+            </form>
+            <div class="space-y-2">
+              ${db.deliveryZones.map(z => `
+                <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-cream">${t(z.nameAr, z.nameEn)}</span>
+                  <div class="flex items-center gap-2">
+                    <input type="number" step="0.25" value="${z.fee}" onchange="updateZoneFeeAdmin('${z.id}', this.value)" class="w-16 px-2 py-1 rounded bg-surface border border-white/15 text-gold font-bold" />
+                    <button onclick="deleteZoneAdmin('${z.id}')" class="text-red-300 font-bold cursor-pointer">×</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-surface border border-white/10 p-5 space-y-4">
+            <h3 class="font-black text-base text-gold">${t('كوبونات الخصم الفعالة', 'Active Coupons')}</h3>
+            <div class="space-y-2">
+              ${db.coupons.map(c => `
+                <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between text-xs">
+                  <div>
+                    <span class="font-mono font-black text-gold">${c.code}</span>
+                    <span class="text-parchment/75 ms-2">${c.discountPercent}% (${t('حد أدنى', 'Min')} ${c.minOrder} ${currencyLabel()})</span>
+                  </div>
+                  <button onclick="toggleCouponAdmin('${c.code}')" class="px-3 py-1 rounded-lg font-bold cursor-pointer ${c.active ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-white/50'}">
+                    ${c.active ? t('فعال', 'Active') : t('معطل', 'Off')}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addZoneAdmin(e) {
+      e.preventDefault();
+      const nameAr = (document.getElementById('nz-ar')?.value || '').trim();
+      const fee = Math.max(0, Number(document.getElementById('nz-fee')?.value || 0));
+      if (!nameAr) return;
+      db.deliveryZones.push({ id: 'z-' + Date.now(), nameAr, nameEn: nameAr, fee });
+      saveDB();
+      showToast(t('تمت إضافة المنطقة', 'Zone added'));
+      renderAll();
+    }
+
+    function updateZoneFeeAdmin(zoneId, feeVal) {
+      const z = db.deliveryZones.find(item => item.id === zoneId);
+      if (!z) return;
+      z.fee = Math.max(0, Number(feeVal) || 0);
+      saveDB();
+      showToast(t('تم تحديث رسوم التوصيل', 'Delivery fee updated'));
+    }
+
+    function deleteZoneAdmin(zoneId) {
+      db.deliveryZones = db.deliveryZones.filter(z => z.id !== zoneId);
+      saveDB();
+      renderAll();
+    }
+
+    function toggleCouponAdmin(code) {
+      const c = db.coupons.find(item => item.code === code);
+      if (!c) return;
+      c.active = !c.active;
+      saveDB();
+      renderAll();
+    }
+
+    function renderAdminSettingsTab() {
+      return `
+        <form onsubmit="saveSettingsAdmin(event)" class="rounded-3xl bg-surface border border-white/10 p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('رقم الهاتف', 'Phone')}</label>
+              <input id="set-phone" type="text" value="${db.settings.phone}" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('رقم واتساب (أرقام فقط)', 'WhatsApp Number (digits only)')}</label>
+              <input id="set-wa" type="text" value="${db.settings.whatsapp}" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('العنوان في العقبة', 'Aqaba Address')}</label>
+              <input id="set-addr-ar" type="text" value="${db.settings.addressAr}" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+            <div>
+              <label class="block text-xs text-parchment/80 mb-1">${t('ساعات العمل', 'Working Hours')}</label>
+              <input id="set-hours-ar" type="text" value="${db.settings.hoursAr}" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-cream" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <label class="flex items-center gap-2 text-xs text-parchment cursor-pointer">
+              <input id="set-banner" type="checkbox" ${db.settings.showDemoBanner ? 'checked' : ''} class="accent-gold" />
+              <span>${t('إظهار شريط تنبيه البيانات التجريبية', 'Show Demo Data Notice Banner')}</span>
+            </label>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="resetDemoDB()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-parchment cursor-pointer">
+                ${t('استعادة البيانات التجريبية الافتراضية', 'Reset Default Demo Data')}
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-gold text-obsidian font-black text-xs cursor-pointer">
+                ${t('حفظ الإعدادات', 'Save Settings')}
+              </button>
+            </div>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveSettingsAdmin(e) {
+      e.preventDefault();
+      db.settings.phone = (document.getElementById('set-phone')?.value || '').trim();
+      db.settings.whatsapp = (document.getElementById('set-wa')?.value || '').trim();
+      db.settings.addressAr = (document.getElementById('set-addr-ar')?.value || '').trim();
+      db.settings.hoursAr = (document.getElementById('set-hours-ar')?.value || '').trim();
+      db.settings.showDemoBanner = Boolean(document.getElementById('set-banner')?.checked);
+      saveDB();
+      showToast(t('تم حفظ إعدادات المطعم', 'Settings saved'));
+      renderAll();
+    }
+
+    function resetDemoDB() {
+      db = cloneSeed();
+      saveDB();
+      showToast(t('تمت استعادة البيانات التجريبية', 'Default demo data restored'));
+      renderAll();
+    }
+
+    function renderAdminReadinessTab() {
+      return `
+        <div class="rounded-3xl bg-surface border border-gold/25 p-6 sm:p-8 space-y-4 text-sm">
+          <h3 class="text-lg font-black text-gold">${t('حالة الجاهزية والبيانات التجريبية', 'Launch Readiness & Demo Status')}</h3>
+          <ul class="space-y-2.5 text-parchment/85 list-disc ps-5">
+            <li>${t('البيانات الحالية (الأسعار، رسوم التوصيل، ساعات العمل، وأرقام التواصل) تجريبية وقابلة للتعديل المباشر من هذه اللوحة.', 'Current pricing, delivery fees, working hours, and contact numbers are demo data editable from Admin.')}</li>
+            <li>${t('حفظ الطلبات والمنتجات والإعدادات يعمل محلياً عبر المتصفح؛ وللإطلاق الفعلي طويل الأمد يمكن ربط قاعدة بيانات سحابية وبوابة دفع إلكتروني ورقم واتساب الرسمي.', 'Orders, products, and settings persist locally; external cloud DB, live payment gateway, and official WhatsApp can be connected for full production.')}</li>
+            <li>${t('زر الدخول السريع مخصص للمعاينة والعرض، ويجب تفعيل مصادقة خادم حقيقية قبل فتح لوحة الإدارة للجمهور.', 'Quick Preview is provided for demos; server-backed authentication should be enabled before public launch.')}</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. CHROME UPDATER & ROOT RENDERER
+    // =========================================================================
+    function updateBadges() {
+      const count = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
+      const cartEl = document.getElementById('cart-count');
+      if (cartEl) cartEl.textContent = String(count);
+
+      const favBadge = document.getElementById('fav-badge');
+      if (favBadge) {
+        if (favorites.length > 0) {
+          favBadge.textContent = String(favorites.length);
+          favBadge.classList.remove('hidden');
+        } else {
+          favBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function updateChrome() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('header-brand').textContent = t(db.settings.nameAr, db.settings.nameEn);
+      document.getElementById('header-city').textContent = t(db.settings.cityAr, db.settings.cityEn);
+      document.getElementById('lang-btn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      if (soundIcon) soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundLabel) soundLabel.textContent = soundEnabled ? t('الصوت', 'Sound') : t('مكتوم', 'Muted');
+      document.getElementById('cart-label').textContent = t('السلة', 'Cart');
+      document.getElementById('admin-btn-label').textContent = t('لوحة الإدارة', 'Admin');
+      document.getElementById('whatsapp-label').textContent = t('واتساب المطعم', 'WhatsApp');
+
+      const banner = document.getElementById('demo-banner');
+      banner.classList.toggle('hidden', !db.settings.showDemoBanner);
+      document.getElementById('demo-banner-text').textContent = t(
+        'بيانات تجريبية (الأسعار، رسوم التوصيل في العقبة، وأرقام التواصل قابلة للتعديل من لوحة الإدارة).',
+        'Demo data (pricing, Aqaba delivery fees, and contact numbers are editable from the Admin Dashboard).'
+      );
+      document.getElementById('demo-banner-cta').textContent = t('لوحة الإدارة', 'Admin');
+
+      const navMap = {
+        home: t('الرئيسية', 'Home'),
+        menu: t('قائمة الطعام', 'Menu'),
+        mansaf: t('المنسف', 'Mansaf'),
+        kibbeh_sfiha: t('الكبة والصفيحة', 'Kibbeh & Sfiha'),
+        shawarma: t('الشاورما', 'Shawarma'),
+        grills: t('المشاوي', 'Grills'),
+        family_meals: t('الوجبات العائلية', 'Family Meals'),
+        offers: t('العروض', 'Offers'),
+        track: t('تتبع الطلب', 'Track Order')
+      };
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const key = btn.dataset.nav;
+        const isActive = key === currentPage;
+        btn.classList.toggle('text-gold', isActive);
+        btn.classList.toggle('text-parchment/85', !isActive);
+        if (navMap[key]) btn.textContent = navMap[key];
+      });
+
+      document.getElementById('site-footer').innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10 text-xs sm:text-sm">
+          <div class="space-y-2">
+            <h3 class="text-lg font-black text-gold">${t(db.settings.nameAr, db.settings.nameEn)}</h3>
+            <p class="text-parchment/75">${t(db.settings.addressAr, db.settings.addressEn)}</p>
+            <p class="text-goldLight" dir="ltr">${db.settings.phone}</p>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="font-bold text-cream mb-2">${t('روابط سريعة', 'Quick Links')}</h4>
+            <button onclick="navigateTo('menu')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('قائمة الطعام الكاملة', 'Full Menu')}</button>
+            <button onclick="navigateTo('track')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('تتبع الطلب', 'Track Order')}</button>
+            <button onclick="navigateTo('reservations')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('حجز طاولة', 'Table Reservations')}</button>
+            <button onclick="navigateTo('admin')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('لوحة الإدارة', 'Admin Dashboard')}</button>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="font-bold text-cream mb-2">${t('المعلومات والسياسات', 'Info & Policies')}</h4>
+            <button onclick="navigateTo('about')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('معلومات المطعم', 'About Restaurant')}</button>
+            <button onclick="navigateTo('contact')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('اتصل بنا', 'Contact Us')}</button>
+            <button onclick="navigateTo('faq')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('الأسئلة الشائعة', 'FAQ')}</button>
+            <button onclick="navigateTo('privacy')" class="block text-parchment/75 hover:text-gold cursor-pointer">${t('الخصوصية والشروط', 'Privacy & Terms')}</button>
+          </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
+          <span>© 2026 ${t(db.settings.nameAr, db.settings.nameEn)} — ${t(db.settings.cityAr, db.settings.cityEn)}</span>
+          <span>${t('بيانات تجريبية قابلة للتعديل من لوحة الإدارة', 'Demo Data - Editable via Admin')}</span>
+        </div>
+      `;
+
+      updateBadges();
+    }
+
+    function renderAll() {
+      if (currentPage !== 'shawarma' && activeShawarmaCleanup) {
+        activeShawarmaCleanup();
+        activeShawarmaCleanup = null;
+      }
+      updateChrome();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      switch (currentPage) {
+        case 'home':
+          root.innerHTML = renderHomePage();
+          initThreeShowcase();
+          break;
+        case 'menu':
+          root.innerHTML = renderMenuPage(null, false);
+          break;
+        case 'mansaf':
+          root.innerHTML = renderMenuPage('mansaf', false);
+          break;
+        case 'kibbeh_sfiha':
+          root.innerHTML = renderMenuPage('kibbeh_sfiha', false);
+          break;
+        case 'shawarma':
+          root.innerHTML = renderMenuPage('shawarma', false);
+          initShawarmaSpit3D();
+          break;
+        case 'grills':
+          root.innerHTML = renderMenuPage('grills', false);
+          break;
+        case 'syrian_meals':
+          root.innerHTML = renderMenuPage('syrian_meals', false);
+          break;
+        case 'appetizers':
+          root.innerHTML = renderMenuPage('appetizers', false);
+          break;
+        case 'sandwiches':
+          root.innerHTML = renderMenuPage('sandwiches', false);
+          break;
+        case 'family_meals':
+          root.innerHTML = renderMenuPage('family_meals', false);
+          break;
+        case 'offers':
+          root.innerHTML = renderMenuPage(null, true);
+          break;
+        case 'product_detail':
+          root.innerHTML = renderProductDetailPage();
+          break;
+        case 'cart':
+          root.innerHTML = renderCartPage();
+          break;
+        case 'checkout':
+          root.innerHTML = renderCheckoutPage();
+          break;
+        case 'track':
+          root.innerHTML = renderTrackPage();
+          break;
+        case 'login':
+          root.innerHTML = renderLoginPage(false);
+          break;
+        case 'profile':
+          root.innerHTML = renderProfilePage();
+          break;
+        case 'favorites':
+          root.innerHTML = renderFavoritesPage();
+          break;
+        case 'reservations':
+          root.innerHTML = renderReservationsPage();
+          break;
+        case 'about':
+        case 'contact':
+        case 'faq':
+        case 'privacy':
+          root.innerHTML = renderInfoPage(currentPage);
+          break;
+        case 'admin':
+          root.innerHTML = renderAdminPage();
+          break;
+        default:
+          root.innerHTML = renderHomePage();
+          initThreeShowcase();
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    renderAll();
+  </script>
+</body>
+</html>
